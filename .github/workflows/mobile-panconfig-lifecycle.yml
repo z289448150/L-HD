@@ -130,7 +130,7 @@ jobs:
 
       - name: Upload mobile verification reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CatTV-mobile-1.4.4-verification-arm64
           path: |
