@@ -197,7 +197,7 @@ dependencies {
         exclude(group = "xpp3", module = "xpp3_min")
     }
     if (providers.gradleProperty("CATTV_PLAY_ABI").orNull == "armeabi-v7a") {
-        implementation("com.tencent:mmkv:1.3.14")
+        implementation("com.tencent:mmkv:2.5.0")
     } else implementation(libs.mmkv)
     implementation(libs.danmaku.flame.master)
 
