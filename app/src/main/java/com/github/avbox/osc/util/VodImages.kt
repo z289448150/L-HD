@@ -46,6 +46,10 @@ object VodImages {
     private fun picClient(): OkHttpClient = sharedPicClient
 
     private val sharedPicClient: OkHttpClient by lazy { OkHttpClient.Builder()
+        .dispatcher(okhttp3.Dispatcher().apply {
+            maxRequests = 64
+            maxRequestsPerHost = 12
+        })
         .dns { hostname -> (dnsProvider?.invoke() ?: Dns.SYSTEM).lookup(hostname) }
         .cache(picCache()?.let { Cache(it, PIC_HTTP_CACHE_MB * 1024L * 1024L) })
         .addInterceptor(picHeaderInterceptor)
