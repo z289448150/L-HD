@@ -154,15 +154,6 @@ internal fun CatSettingsHub(version: String, start: Dp, bottom: Dp, detail: @Com
                         }
                     }
                 }
-                if (query.isBlank()) {
-                    Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("AUTHOR / 程爱笑", fontSize = 14.sp, letterSpacing = 2.sp,
-                            fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
                 Spacer(Modifier.height(8.dp))
             }
             if (split || selected >= 0) {
