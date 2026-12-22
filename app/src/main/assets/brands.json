@@ -1,0 +1,4952 @@
+{
+  "version": 3,
+  "categories": [
+    "影视",
+    "动画",
+    "流媒体",
+    "华语",
+    "日韩",
+    "香港",
+    "台湾"
+  ],
+  "brands": [
+    {
+      "id": "c420",
+      "name": "漫威影业",
+      "originalName": "Marvel Studios",
+      "aliases": [
+        "漫威",
+        "MCU"
+      ],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        420
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/hUzeosd33nzE5MCNsZxCGEKTXaQ.png",
+      "backdropPath": "/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+      "description": "漫威漫画英雄的银幕世界",
+      "themeColor": "#632E43",
+      "sortOrder": 0,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 299534,
+          "title": "复仇者联盟4：终局之战",
+          "originalTitle": "Avengers: Endgame",
+          "year": 2019,
+          "mediaType": "movie",
+          "posterPath": "/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg",
+          "backdropPath": "/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 284054,
+          "title": "黑豹",
+          "originalTitle": "Black Panther",
+          "year": 2018,
+          "mediaType": "movie",
+          "posterPath": "/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
+          "backdropPath": "/b6ZJZHUdMEFECvGiDpJjlfUWela.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1010818,
+          "title": "格鲁特的第一步",
+          "originalTitle": "Groot's First Steps",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/1ifiV9ZJD4tC3tRYcnLIzH0meaB.jpg",
+          "backdropPath": "/9bColKVEAaWfmOLiLZoUhdYfevy.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 118340,
+          "title": "银河护卫队",
+          "originalTitle": "Guardians of the Galaxy",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 271110,
+          "title": "美国队长3",
+          "originalTitle": "Captain America: Civil War",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 24428,
+          "title": "复仇者联盟",
+          "originalTitle": "The Avengers",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 99861,
+          "title": "复仇者联盟2：奥创纪元",
+          "originalTitle": "Avengers: Age of Ultron",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1726,
+          "title": "钢铁侠",
+          "originalTitle": "Iron Man",
+          "year": 2008,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 102899,
+          "title": "蚁人",
+          "originalTitle": "Ant-Man",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 76338,
+          "title": "雷神2：黑暗世界",
+          "originalTitle": "Thor: The Dark World",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 10195,
+          "title": "雷神",
+          "originalTitle": "Thor",
+          "year": 2011,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 299534,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c41077",
+      "name": "A24",
+      "originalName": "A24",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        41077
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/1ZXsGaFPgrgS6ZZGS37AqD5uU12.png",
+      "backdropPath": "/dfNg7LagiVdnuT2tVDcaH66tgWK.jpg",
+      "description": "独立电影与先锋叙事",
+      "themeColor": "#244451",
+      "sortOrder": 1,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1151031,
+          "title": "将你吞噬之际",
+          "originalTitle": "Bring Her Back",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/1zcH6vJs0TnCVXK7TGdTkEzR5J8.jpg",
+          "backdropPath": "/dfNg7LagiVdnuT2tVDcaH66tgWK.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1153714,
+          "title": "独角兽之死",
+          "originalTitle": "Death of a Unicorn",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/lXR32JepFwD1UHkplWqtBP1K79z.jpg",
+          "backdropPath": "/eDBZN0TbWkxoAB0qIDFagVcPPTN.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1241436,
+          "title": "Warfare",
+          "originalTitle": "Warfare",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/srj9rYrjefyWqkLc6l2xjTGeBGO.jpg",
+          "backdropPath": "/cJvUJEEQ86LSjl4gFLkYpdCJC96.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 264660,
+          "title": "机械姬",
+          "originalTitle": "Ex Machina",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 264644,
+          "title": "房间",
+          "originalTitle": "Room",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 241239,
+          "title": "至暴之年",
+          "originalTitle": "A Most Violent Year",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 97370,
+          "title": "皮囊之下",
+          "originalTitle": "Under the Skin",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 157386,
+          "title": "好景当前",
+          "originalTitle": "The Spectacular Now",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 252512,
+          "title": "年轻时候",
+          "originalTitle": "While We're Young",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 246403,
+          "title": "长牙",
+          "originalTitle": "Tusk",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 223485,
+          "title": "西部慢调",
+          "originalTitle": "Slow West",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1151031,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3",
+      "name": "皮克斯",
+      "originalName": "Pixar",
+      "aliases": [
+        "皮克斯动画"
+      ],
+      "categories": [
+        "动画"
+      ],
+      "companyIds": [
+        3
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/1TjvGVDMYsj6JBxOAkUHpPEwLf7.png",
+      "backdropPath": "/p5ozvmdgsmbWe0H8Xk7Rc8SCwAB.jpg",
+      "description": "以动画讲述成长与情感",
+      "themeColor": "#56432F",
+      "sortOrder": 2,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1022789,
+          "title": "头脑特工队2",
+          "originalTitle": "Inside Out 2",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+          "backdropPath": "/p5ozvmdgsmbWe0H8Xk7Rc8SCwAB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 354912,
+          "title": "寻梦环游记",
+          "originalTitle": "Coco",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
+          "backdropPath": "/wSJHuSD7ojzoXifWjOAjxV7UpEL.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 150540,
+          "title": "头脑特工队",
+          "originalTitle": "Inside Out",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 62177,
+          "title": "勇敢传说",
+          "originalTitle": "Brave",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 585,
+          "title": "怪兽电力公司",
+          "originalTitle": "Monsters, Inc.",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 14160,
+          "title": "飞屋环游记",
+          "originalTitle": "Up",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 62211,
+          "title": "怪兽大学",
+          "originalTitle": "Monsters University",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 9487,
+          "title": "虫虫危机",
+          "originalTitle": "A Bug's Life",
+          "year": 1998,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 12,
+          "title": "海底总动员",
+          "originalTitle": "Finding Nemo",
+          "year": 2003,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 920,
+          "title": "赛车总动员",
+          "originalTitle": "Cars",
+          "year": 2006,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1022789,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c185004",
+      "name": "Netflix",
+      "originalName": "Netflix",
+      "aliases": [
+        "网飞",
+        "奈飞"
+      ],
+      "categories": [
+        "流媒体",
+        "日韩"
+      ],
+      "companyIds": [
+        185004
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/tyHnxjQJLH6h4iDQKhN5iqebWmX.png",
+      "backdropPath": "/Zes06xI18u47pblwRGTtqRm0R8.jpg",
+      "description": "跨越地域的流媒体故事",
+      "themeColor": "#492543",
+      "sortOrder": 3,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1276073,
+          "title": "新干线惊爆倒数",
+          "originalTitle": "新幹線大爆破",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/jmzxlDBwgvRbpPJzNQwizyn9UEn.jpg",
+          "backdropPath": "/Zes06xI18u47pblwRGTtqRm0R8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1405338,
+          "title": "鬼城杀",
+          "originalTitle": "Demon City 鬼ゴロシ",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/g5PqsFFrayyRL1Ldgib2lMYuJXg.jpg",
+          "backdropPath": "/hD2SN5bbqxk0kcRmsATJkXObgnZ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1276073,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c174",
+      "name": "华纳兄弟",
+      "originalName": "Warner Bros. Pictures",
+      "aliases": [
+        "WB"
+      ],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        174
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/zhD3hhtKB5qyv7ZeL4uLpNxgMVU.png",
+      "backdropPath": "/iveeHEGtkq0dBJZtOcoK650sZ6x.jpg",
+      "description": "经典银幕与类型大片",
+      "themeColor": "#223C60",
+      "sortOrder": 4,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1013601,
+          "title": "The Alto Knights",
+          "originalTitle": "The Alto Knights",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/95KmR0xNuZZ6DNESDwLKWGIBvMg.jpg",
+          "backdropPath": "/iveeHEGtkq0dBJZtOcoK650sZ6x.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1233413,
+          "title": "罪人",
+          "originalTitle": "Sinners",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/yqsCU5XOP2mkbFamzAqbqntmfav.jpg",
+          "backdropPath": "/nAxGnGHOsfzufThz20zgmRwKur3.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 302946,
+          "title": "会计刺客",
+          "originalTitle": "The Accountant",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/fceheXB5fC4WrLVuWJ6OZv9FXYr.jpg",
+          "backdropPath": "/dTGECn8He16tZeBHQTLf6rVydE8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 122917,
+          "title": "霍比特人3：五军之战",
+          "originalTitle": "The Hobbit: The Battle of the Five Armies",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 49051,
+          "title": "霍比特人1：意外之旅",
+          "originalTitle": "The Hobbit: An Unexpected Journey",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 57158,
+          "title": "霍比特人2：史矛革之战",
+          "originalTitle": "The Hobbit: The Desolation of Smaug",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1013601,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c521",
+      "name": "梦工厂动画",
+      "originalName": "DreamWorks Animation",
+      "aliases": [],
+      "categories": [
+        "动画"
+      ],
+      "companyIds": [
+        521
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/3BPX5VGBov8SDqTV7wC1L1xShAS.png",
+      "backdropPath": "/kYgQzzjNis5jJalYtIHgrom0gOx.jpg",
+      "description": "奇幻冒险与家庭动画",
+      "themeColor": "#235247",
+      "sortOrder": 5,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1011985,
+          "title": "功夫熊猫4",
+          "originalTitle": "Kung Fu Panda 4",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/nqXsAaQsKw2gKpkfhIgjXNDRqg7.jpg",
+          "backdropPath": "/kYgQzzjNis5jJalYtIHgrom0gOx.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 10191,
+          "title": "驯龙高手",
+          "originalTitle": "How to Train Your Dragon",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
+          "backdropPath": "/aH9KWmXFMamXkHMgLjnQmSYjScL.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1087192,
+          "title": "驯龙高手",
+          "originalTitle": "How to Train Your Dragon",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/3lwlJL8aW6Wor9tKvME8VoMnBkn.jpg",
+          "backdropPath": "/7HqLLVjdjhXS0Qoz1SgZofhkIpE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 82702,
+          "title": "驯龙高手2",
+          "originalTitle": "How to Train Your Dragon 2",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 9502,
+          "title": "功夫熊猫",
+          "originalTitle": "Kung Fu Panda",
+          "year": 2008,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 270946,
+          "title": "马达加斯加的企鹅",
+          "originalTitle": "Penguins of Madagascar",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 38055,
+          "title": "超级大坏蛋",
+          "originalTitle": "Megamind",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 808,
+          "title": "怪物史瑞克",
+          "originalTitle": "Shrek",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 49519,
+          "title": "疯狂原始人",
+          "originalTitle": "The Croods",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 228161,
+          "title": "疯狂外星人",
+          "originalTitle": "Home",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1011985,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c4",
+      "name": "派拉蒙影业",
+      "originalName": "Paramount Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        4
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/gz66EfNoYPqHTYI4q9UEN4CbHRc.png",
+      "backdropPath": "/h1vBJ0uN4QCbBb5WVKxmtfTrHoY.jpg",
+      "description": "代表作《双虎屠龙》",
+      "themeColor": "#51416D",
+      "sortOrder": 6,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 11697,
+          "title": "双虎屠龙",
+          "originalTitle": "The Man Who Shot Liberty Valance",
+          "year": 1962,
+          "mediaType": "movie",
+          "posterPath": "/4C1R0LEivLjbv3swAzJfzh0tzXl.jpg",
+          "backdropPath": "/h1vBJ0uN4QCbBb5WVKxmtfTrHoY.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1195506,
+          "title": "无痛凯恩",
+          "originalTitle": "Novocaine",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/xmMHGz9dVRaMY6rRAlEX4W0Wdhm.jpg",
+          "backdropPath": "/sNx1A3822kEbqeUxvo5A08o4N7o.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 238,
+          "title": "教父",
+          "originalTitle": "The Godfather",
+          "year": 1972,
+          "mediaType": "movie",
+          "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+          "backdropPath": "/tmU7GeKVybMWFButWEGl2M4GeiP.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 157336,
+          "title": "星际穿越",
+          "originalTitle": "Interstellar",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 87101,
+          "title": "终结者：创世纪",
+          "originalTitle": "Terminator Genisys",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 24428,
+          "title": "复仇者联盟",
+          "originalTitle": "The Avengers",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 98566,
+          "title": "忍者神龟：变种时代",
+          "originalTitle": "Teenage Mutant Ninja Turtles",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 13,
+          "title": "阿甘正传",
+          "originalTitle": "Forrest Gump",
+          "year": 1994,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 91314,
+          "title": "变形金刚4：绝迹重生",
+          "originalTitle": "Transformers: Age of Extinction",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 177677,
+          "title": "碟中谍5：神秘国度",
+          "originalTitle": "Mission: Impossible - Rogue Nation",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 11697,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c33",
+      "name": "环球影业",
+      "originalName": "Universal Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        33
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/3wwjVpkZtnog6lSKzWDjvw2Yi00.png",
+      "backdropPath": "/3lEV4CoKoeT2cZ4fbKEJugZcw6Z.jpg",
+      "description": "代表作《The Woman in the Yard》",
+      "themeColor": "#632E43",
+      "sortOrder": 7,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1244944,
+          "title": "The Woman in the Yard",
+          "originalTitle": "The Woman in the Yard",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/n0WS2TsNcS6dtaZKzxipyO7LuCJ.jpg",
+          "backdropPath": "/3lEV4CoKoeT2cZ4fbKEJugZcw6Z.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1371727,
+          "title": "欢乐好声音：战栗",
+          "originalTitle": "Sing: Thriller",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/i77OInTKcrnRlAozFOaB6D5mk15.jpg",
+          "backdropPath": "/9Rhs8yzMTtAcOUvJXqUg7kzljb7.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 16869,
+          "title": "无耻混蛋",
+          "originalTitle": "Inglourious Basterds",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/7sfbEnaARXDDhKm0CZ7D7uc2sbo.jpg",
+          "backdropPath": "/hg0MTIFs49ef179C9Y1HRtzqbbK.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 211672,
+          "title": "小黄人大眼萌",
+          "originalTitle": "Minions",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 93456,
+          "title": "神偷奶爸2",
+          "originalTitle": "Despicable Me 2",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 240832,
+          "title": "超体",
+          "originalTitle": "Lucy",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 20352,
+          "title": "神偷奶爸",
+          "originalTitle": "Despicable Me",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 310,
+          "title": "冒牌天神",
+          "originalTitle": "Bruce Almighty",
+          "year": 2003,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 424,
+          "title": "辛德勒的名单",
+          "originalTitle": "Schindler's List",
+          "year": 1993,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 168259,
+          "title": "速度与激情7",
+          "originalTitle": "Furious 7",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 98,
+          "title": "角斗士",
+          "originalTitle": "Gladiator",
+          "year": 2000,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1244944,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c5",
+      "name": "哥伦比亚影业",
+      "originalName": "Columbia Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        5
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/71BqEFAF4V3qjjMPCpLuyJFB9A.png",
+      "backdropPath": "/lAnkMSDISzMYLWICS7m16rSTUHD.jpg",
+      "description": "代表作《功夫梦：融合之道》",
+      "themeColor": "#244451",
+      "sortOrder": 8,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1011477,
+          "title": "功夫梦：融合之道",
+          "originalTitle": "Karate Kid: Legends",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/iXbNjhz2KU64vq6NEVVG5pIxggy.jpg",
+          "backdropPath": "/lAnkMSDISzMYLWICS7m16rSTUHD.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 228150,
+          "title": "狂怒",
+          "originalTitle": "Fury",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "/pfte7wdMobMF4CVHuOxyu6oqeeA.jpg",
+          "backdropPath": "/1uKHoFWyYJn060dpIXUCU7Wbc15.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 315635,
+          "title": "蜘蛛侠：英雄归来",
+          "originalTitle": "Spider-Man: Homecoming",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+          "backdropPath": "/tPpYGm2mVecue7Bk3gNVoSPA5qn.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 257344,
+          "title": "像素大战",
+          "originalTitle": "Pixels",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 198184,
+          "title": "超能查派",
+          "originalTitle": "Chappie",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 559,
+          "title": "蜘蛛侠3",
+          "originalTitle": "Spider-Man 3",
+          "year": 2007,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 18,
+          "title": "第五元素",
+          "originalTitle": "The Fifth Element",
+          "year": 1997,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 206647,
+          "title": "007：幽灵党",
+          "originalTitle": "Spectre",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 37724,
+          "title": "007：大破天幕杀机",
+          "originalTitle": "Skyfall",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 608,
+          "title": "黑衣人2",
+          "originalTitle": "Men in Black II",
+          "year": 2002,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1011477,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c2",
+      "name": "迪士尼影业",
+      "originalName": "Walt Disney Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        2
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/wdrCwmRnLFJhEoH8GSfymY85KHT.png",
+      "backdropPath": "/p5ozvmdgsmbWe0H8Xk7Rc8SCwAB.jpg",
+      "description": "代表作《头脑特工队2》",
+      "themeColor": "#56432F",
+      "sortOrder": 9,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1022789,
+          "title": "头脑特工队2",
+          "originalTitle": "Inside Out 2",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+          "backdropPath": "/p5ozvmdgsmbWe0H8Xk7Rc8SCwAB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 11544,
+          "title": "星际宝贝史迪奇",
+          "originalTitle": "Lilo & Stitch",
+          "year": 2002,
+          "mediaType": "movie",
+          "posterPath": "/m13Vbzv7R2GMAl3GXFrkmMEgCFQ.jpg",
+          "backdropPath": "/aIglP9Z5gtkQf7Fidb4NRv2gfDj.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1241982,
+          "title": "海洋奇缘2",
+          "originalTitle": "Moana 2",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/aLVkiINlIeCkcZIzb7XHzPYgO6L.jpg",
+          "backdropPath": "/zo8CIjJ2nfNOevqNajwMRO6Hwka.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 22,
+          "title": "加勒比海盗",
+          "originalTitle": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 177572,
+          "title": "超能陆战队",
+          "originalTitle": "Big Hero 6",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 109445,
+          "title": "冰雪奇缘",
+          "originalTitle": "Frozen",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 58,
+          "title": "加勒比海盗2",
+          "originalTitle": "Pirates of the Caribbean: Dead Man's Chest",
+          "year": 2006,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 285,
+          "title": "加勒比海盗3",
+          "originalTitle": "Pirates of the Caribbean: At World's End",
+          "year": 2007,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1865,
+          "title": "加勒比海盗4",
+          "originalTitle": "Pirates of the Caribbean: On Stranger Tides",
+          "year": 2011,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 158852,
+          "title": "明日世界",
+          "originalTitle": "Tomorrowland",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 150540,
+          "title": "头脑特工队",
+          "originalTitle": "Inside Out",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1022789,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c12",
+      "name": "新线影业",
+      "originalName": "New Line Cinema",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        12
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/2ycs64eqV5rqKYHyQK0GVoKGvfX.png",
+      "backdropPath": "/vMaKc5PwdKIIBt5q7JQjfgyESYT.jpg",
+      "description": "代表作《死神来了4》",
+      "themeColor": "#492543",
+      "sortOrder": 10,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 19912,
+          "title": "死神来了4",
+          "originalTitle": "The Final Destination",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/5vxXrr1MqGsT4NNeRITpfDnl4Rq.jpg",
+          "backdropPath": "/vMaKc5PwdKIIBt5q7JQjfgyESYT.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 55779,
+          "title": "死神来了5",
+          "originalTitle": "Final Destination 5",
+          "year": 2011,
+          "mediaType": "movie",
+          "posterPath": "/5uRF7zATPr0hIMfDcMEfnhMGw6a.jpg",
+          "backdropPath": "/zhFOEVvwyJjGsAqf31FF3H9OXlH.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 574475,
+          "title": "死神来了：血脉诅咒",
+          "originalTitle": "Final Destination Bloodlines",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/6WxhEvFsauuACfv8HyoVX6mZKFj.jpg",
+          "backdropPath": "/uIpJPDNFoeX0TVml9smPrs9KUVx.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 120,
+          "title": "指环王1：护戒使者",
+          "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 122,
+          "title": "指环王3：王者无敌",
+          "originalTitle": "The Lord of the Rings: The Return of the King",
+          "year": 2003,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 122917,
+          "title": "霍比特人3：五军之战",
+          "originalTitle": "The Hobbit: The Battle of the Five Armies",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 49051,
+          "title": "霍比特人1：意外之旅",
+          "originalTitle": "The Hobbit: An Unexpected Journey",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 121,
+          "title": "指环王2：双塔奇兵",
+          "originalTitle": "The Lord of the Rings: The Two Towers",
+          "year": 2002,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 254128,
+          "title": "末日崩塌",
+          "originalTitle": "San Andreas",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 138832,
+          "title": "冒牌家庭",
+          "originalTitle": "We're the Millers",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 57158,
+          "title": "霍比特人2：史矛革之战",
+          "originalTitle": "The Hobbit: The Desolation of Smaug",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 19912,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c82819",
+      "name": "天空之舞",
+      "originalName": "Skydance Media",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        82819
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/gXfFl9pRPaoaq14jybEn1pHeldr.png",
+      "backdropPath": "/aESb695wTIF0tB7RTGRebnYrjFK.jpg",
+      "description": "代表作《青春之泉》",
+      "themeColor": "#223C60",
+      "sortOrder": 11,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1098006,
+          "title": "青春之泉",
+          "originalTitle": "Fountain of Youth",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/4iWjGghUj2uyHo2Hyw8NFBvsNGm.jpg",
+          "backdropPath": "/aESb695wTIF0tB7RTGRebnYrjFK.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 339846,
+          "title": "海滩游侠",
+          "originalTitle": "Baywatch",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/6HE4xd8zloDqmjMZuhUCCw2UcY1.jpg",
+          "backdropPath": "/6QmX2BDVr1hIOIPHqnxvp1C1ZZp.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 44264,
+          "title": "大地惊雷",
+          "originalTitle": "True Grit",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "/tCrB8pcjadZjsDk7rleGJaIv78k.jpg",
+          "backdropPath": "/5dwlH8Krm2bsuc2Pubw2cBb03g5.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1098006,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c25",
+      "name": "20世纪福克斯",
+      "originalName": "20th Century Fox",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        25
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/qZCc1lty5FzX30aOCVRBLzaVmcp.png",
+      "backdropPath": "/kP8rK9dGS1pr0HrnmXfIi2heWjo.jpg",
+      "description": "代表作《天国王朝》",
+      "themeColor": "#235247",
+      "sortOrder": 12,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1495,
+          "title": "天国王朝",
+          "originalTitle": "Kingdom of Heaven",
+          "year": 2005,
+          "mediaType": "movie",
+          "posterPath": "/rNaBe4TwbMef71sgscqabpGKsxh.jpg",
+          "backdropPath": "/kP8rK9dGS1pr0HrnmXfIi2heWjo.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 198663,
+          "title": "移动迷宫",
+          "originalTitle": "The Maze Runner",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "/ode14q7WtDugFDp78fo9lCsmay9.jpg",
+          "backdropPath": "/vHJlbhsXrZ5yrO2KqCbGSIU6fRX.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 281338,
+          "title": "猩球崛起3：终极之战",
+          "originalTitle": "War for the Planet of the Apes",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/mMA1qhBFgZX8O36qPPTC016kQl1.jpg",
+          "backdropPath": "/ulMscezy9YX0bhknvJbZoUgQxO5.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1495,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c47",
+      "name": "康斯坦丁影业",
+      "originalName": "Constantin Film",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        47
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/i7Z9ot2o3N5Sa3HrF09kniFs2y8.png",
+      "backdropPath": "/d53MM15mO9EEiHzNlfvJK0otaaM.jpg",
+      "description": "代表作《Woodwalkers》",
+      "themeColor": "#51416D",
+      "sortOrder": 13,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1241894,
+          "title": "Woodwalkers",
+          "originalTitle": "Woodwalkers",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/bC1r04ohuxv5feaGDzQ0lXz7Bbl.jpg",
+          "backdropPath": "/d53MM15mO9EEiHzNlfvJK0otaaM.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 324544,
+          "title": "失落之地",
+          "originalTitle": "In the Lost Lands",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/dDlfjR7gllmr8HTeN6rfrYhTdwX.jpg",
+          "backdropPath": "/op3qmNhvwEvyT7UFyPbIfQmKriB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 391,
+          "title": "荒野大镖客",
+          "originalTitle": "Per un pugno di dollari",
+          "year": 1964,
+          "mediaType": "movie",
+          "posterPath": "/lBwOEpwVeUAmrmglcstnaGcJq3Y.jpg",
+          "backdropPath": "/rTJRWO9zHcB29JecTXHg0wUa4Xs.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1241894,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c1632",
+      "name": "狮门影业",
+      "originalName": "Lionsgate",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        1632
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/cisLn1YAUuptXVBa0xjq7ST9cH0.png",
+      "backdropPath": "/fog8Vbeg1KOZAucucPxgYpXJ0a0.jpg",
+      "description": "代表作《Wick Is Pain》",
+      "themeColor": "#632E43",
+      "sortOrder": 14,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1472668,
+          "title": "Wick Is Pain",
+          "originalTitle": "Wick Is Pain",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/ctZ9bjmCYyfFt3cUepc9axr0zHs.jpg",
+          "backdropPath": "/fog8Vbeg1KOZAucucPxgYpXJ0a0.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 541671,
+          "title": "疾速追杀：芭蕾杀姬",
+          "originalTitle": "Ballerina",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/mKp4euM5Cv3m2U1Vmby3OGwcD5y.jpg",
+          "backdropPath": "/5IbxcBXZ5EhVAttfNDMPncikudr.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 603692,
+          "title": "疾速追杀4",
+          "originalTitle": "John Wick: Chapter 4",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+          "backdropPath": "/7I6VUdPj6tQECNHdviJkUHD2u89.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1472668,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3475",
+      "name": "迪士尼电视动画",
+      "originalName": "Disney Television Animation",
+      "aliases": [],
+      "categories": [
+        "动画"
+      ],
+      "companyIds": [
+        3475
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/jTPNzDEn7eHmp3nEXEEtkHm6jLg.png",
+      "backdropPath": "/iEr3i8Qsaun2hRHUy7WH0gmfJBf.jpg",
+      "description": "代表作《星际宝贝史迪奇》",
+      "themeColor": "#244451",
+      "sortOrder": 15,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 15567,
+          "title": "星际宝贝史迪奇",
+          "originalTitle": "Stitch! The Movie",
+          "year": 2003,
+          "mediaType": "movie",
+          "posterPath": "/flwMGZcOO80lqsnZ6lIwsKja5N.jpg",
+          "backdropPath": "/iEr3i8Qsaun2hRHUy7WH0gmfJBf.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 20760,
+          "title": "星际宝贝2：史迪奇有问题",
+          "originalTitle": "Lilo & Stitch 2: Stitch Has a Glitch",
+          "year": 2005,
+          "mediaType": "movie",
+          "posterPath": "/p2R4mhZcikWEBlqv80VfJ7M9xql.jpg",
+          "backdropPath": "/5blbwmFZekM3ffqxDoveupJck5C.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 21316,
+          "title": "星际宝贝：终极任务",
+          "originalTitle": "Leroy & Stitch",
+          "year": 2006,
+          "mediaType": "movie",
+          "posterPath": "/8ddTcTllI5U1Gq2EvGYE2CBprOS.jpg",
+          "backdropPath": "/f5afU9XaUuPxrHcYm2hc87C2dnt.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 15567,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c210099",
+      "name": "亚马逊米高梅",
+      "originalName": "Amazon MGM Studios",
+      "aliases": [],
+      "categories": [
+        "流媒体"
+      ],
+      "companyIds": [
+        210099
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/d6HwljzlOzxJ4tXlrpRkNZaZMWL.png",
+      "backdropPath": "/k32XKMjmXMGeydykD32jfER3BVI.jpg",
+      "description": "代表作《二十国集团》",
+      "themeColor": "#56432F",
+      "sortOrder": 16,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1045938,
+          "title": "二十国集团",
+          "originalTitle": "G20",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/wv6oWAleCJZUk5htrGg413t3GCy.jpg",
+          "backdropPath": "/k32XKMjmXMGeydykD32jfER3BVI.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1156593,
+          "title": "你的错误",
+          "originalTitle": "Culpa tuya",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/1sQA7lfcF9yUyoLYC0e6Zo3jmxE.jpg",
+          "backdropPath": "/k24eZq5I3jyz4htPkZCRpnUmBzE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1245165,
+          "title": "Viaje de fin de curso: Mallorca",
+          "originalTitle": "Viaje de fin de curso: Mallorca",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/ejYX4ygRoupGRjFgmmtnK0sMxhN.jpg",
+          "backdropPath": "/z5caDtY3tn6rwbzB8iIA8PFCqYN.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1045938,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c6704",
+      "name": "照明娱乐",
+      "originalName": "Illumination",
+      "aliases": [],
+      "categories": [
+        "动画"
+      ],
+      "companyIds": [
+        6704
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/fOG2oY4m1YuYTQh4bMqqZkmgOAI.png",
+      "backdropPath": "/9Rhs8yzMTtAcOUvJXqUg7kzljb7.jpg",
+      "description": "代表作《欢乐好声音：战栗》",
+      "themeColor": "#492543",
+      "sortOrder": 17,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1371727,
+          "title": "欢乐好声音：战栗",
+          "originalTitle": "Sing: Thriller",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/i77OInTKcrnRlAozFOaB6D5mk15.jpg",
+          "backdropPath": "/9Rhs8yzMTtAcOUvJXqUg7kzljb7.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 335797,
+          "title": "欢乐好声音",
+          "originalTitle": "Sing",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/xviEKU073QAzeFRzWDdW9xDHPbB.jpg",
+          "backdropPath": "/z9ft5HYHzWcasR6SGcgeluxTznB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 438695,
+          "title": "欢乐好声音2",
+          "originalTitle": "Sing 2",
+          "year": 2021,
+          "mediaType": "movie",
+          "posterPath": "/aWeKITRFbbwY8txG5uCj4rMCfSP.jpg",
+          "backdropPath": "/ztiFxuG0gC6wQ8y7JZFYbCQyN4Y.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 211672,
+          "title": "小黄人大眼萌",
+          "originalTitle": "Minions",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 93456,
+          "title": "神偷奶爸2",
+          "originalTitle": "Despicable Me 2",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 20352,
+          "title": "神偷奶爸",
+          "originalTitle": "Despicable Me",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 328111,
+          "title": "爱宠大机密",
+          "originalTitle": "The Secret Life of Pets",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 50359,
+          "title": "拯救小兔",
+          "originalTitle": "Hop",
+          "year": 2011,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1371727,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c7",
+      "name": "梦工厂影业",
+      "originalName": "DreamWorks Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        7
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/vru2SssLX3FPhnKZGtYw00pVIS9.png",
+      "backdropPath": "/5En0fmDagt3Pk8d7P3uTwfeQceg.jpg",
+      "description": "代表作《绿皮书》",
+      "themeColor": "#223C60",
+      "sortOrder": 18,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 490132,
+          "title": "绿皮书",
+          "originalTitle": "Green Book",
+          "year": 2018,
+          "mediaType": "movie",
+          "posterPath": "/7BsvSuDQuoqhWmU2fL7W2GOcZHU.jpg",
+          "backdropPath": "/5En0fmDagt3Pk8d7P3uTwfeQceg.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 808,
+          "title": "怪物史瑞克",
+          "originalTitle": "Shrek",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "/iB64vpL3dIObOtMZgX3RqdVdQDc.jpg",
+          "backdropPath": "/sRvXNDItGlWCqtO3j6wks52FmbD.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 857,
+          "title": "拯救大兵瑞恩",
+          "originalTitle": "Saving Private Ryan",
+          "year": 1998,
+          "mediaType": "movie",
+          "posterPath": "/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg",
+          "backdropPath": "/rW2xRFlJRbTnBJlQTSjQmjevIwb.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 490132,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c2918",
+      "name": "集英社",
+      "originalName": "Shueisha",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        2918
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/gyEWUBWwqrm3H5T2hkERD9LxpOq.png",
+      "backdropPath": "/Ag74mpWmM9JWCOIh9i7QJxTagj8.jpg",
+      "description": "代表作《我推的孩子：最终章》",
+      "themeColor": "#235247",
+      "sortOrder": 19,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1235431,
+          "title": "我推的孩子：最终章",
+          "originalTitle": "【推しの子】-The Final Act-",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/zEHdxq1cFaR7cC4AnGeeAG18FeT.jpg",
+          "backdropPath": "/Ag74mpWmM9JWCOIh9i7QJxTagj8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 68555,
+          "title": "死亡笔记特别篇2",
+          "originalTitle": "デスノート：リライト2 Lを継ぐ者",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/uyez2cXhVwgEAakW5bHSscoFlF5.jpg",
+          "backdropPath": "/an8OJ9L1TkNB5pLkzbyf0LNfoXz.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 900667,
+          "title": "航海王：红发歌姬",
+          "originalTitle": "ONE PIECE FILM RED",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/ogDXuVkO92GcETZfSofXXemw7gb.jpg",
+          "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1235431,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3172",
+      "name": "布伦屋",
+      "originalName": "Blumhouse Productions",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        3172
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/rzKluDcRkIwHZK2pHsiT667A2Kw.png",
+      "backdropPath": "/3lEV4CoKoeT2cZ4fbKEJugZcw6Z.jpg",
+      "description": "代表作《The Woman in the Yard》",
+      "themeColor": "#51416D",
+      "sortOrder": 20,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1244944,
+          "title": "The Woman in the Yard",
+          "originalTitle": "The Woman in the Yard",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/n0WS2TsNcS6dtaZKzxipyO7LuCJ.jpg",
+          "backdropPath": "/3lEV4CoKoeT2cZ4fbKEJugZcw6Z.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1249213,
+          "title": "Drop",
+          "originalTitle": "Drop",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/dS2S5lpfgRIRQOb7LDCjNsQqKjp.jpg",
+          "backdropPath": "/n4R5Ad6rwf87lmllFNuYR3io30V.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 244786,
+          "title": "爆裂鼓手",
+          "originalTitle": "Whiplash",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+          "backdropPath": "/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1244944,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c508",
+      "name": "摄政娱乐",
+      "originalName": "Regency Enterprises",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        508
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/7cxRWzi4LsVm4Utfpr1hfARNurT.png",
+      "backdropPath": "/rRIz3KweJDjnJ4GtCZJT3JPEYgL.jpg",
+      "description": "代表作《The Last Stand of Ellen Cole》",
+      "themeColor": "#632E43",
+      "sortOrder": 21,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1411773,
+          "title": "The Last Stand of Ellen Cole",
+          "originalTitle": "The Last Stand of Ellen Cole",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/oq1pGVQ2t3Cy4v7sA4LRhNjtZuJ.jpg",
+          "backdropPath": "/rRIz3KweJDjnJ4GtCZJT3JPEYgL.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 281957,
+          "title": "荒野猎人",
+          "originalTitle": "The Revenant",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
+          "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 424694,
+          "title": "波西米亚狂想曲",
+          "originalTitle": "Bohemian Rhapsody",
+          "year": 2018,
+          "mediaType": "movie",
+          "posterPath": "/lHu1wtNaczFPGFDTrjCSzeLPTKN.jpg",
+          "backdropPath": "/7mmXWuBeNJiBO0NIOUWOuFve4Tb.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1411773,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c81",
+      "name": "B计划影业",
+      "originalName": "Plan B Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        81
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/8wOfUhA7vwU2gbPjQy7Vv3EiF0o.png",
+      "backdropPath": "/zDeysedOIBBJ5487HQRr0hf9aWP.jpg",
+      "description": "代表作《Bono: Stories of Surrender》",
+      "themeColor": "#244451",
+      "sortOrder": 22,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1440718,
+          "title": "Bono: Stories of Surrender",
+          "originalTitle": "Bono: Stories of Surrender",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/ctofSj5nMQDtB1q9TdIQx30P3bY.jpg",
+          "backdropPath": "/zDeysedOIBBJ5487HQRr0hf9aWP.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 376867,
+          "title": "月光男孩",
+          "originalTitle": "Moonlight",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/rcICfiL9fvwRjoWHxW8QeroLYrJ.jpg",
+          "backdropPath": "/hgTTonx5TLeIvwbFUGMsKYqsd4J.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 652,
+          "title": "特洛伊",
+          "originalTitle": "Troy",
+          "year": 2004,
+          "mediaType": "movie",
+          "posterPath": "/a07wLy4ONfpsjnBqMwhlWTJTcm.jpg",
+          "backdropPath": "/y51M7Ca95sCXTCDvJaRP1uzxKbg.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1440718,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c128064",
+      "name": "DC 影业",
+      "originalName": "DC Films",
+      "aliases": [
+        "DC"
+      ],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        128064
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/13F3Jf7EFAcREU0xzZqJnVnyGXu.png",
+      "backdropPath": "/AaABt75ZzfMGrscUR2seabz4PEX.jpg",
+      "description": "代表作《神奇女侠》",
+      "themeColor": "#56432F",
+      "sortOrder": 23,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 297762,
+          "title": "神奇女侠",
+          "originalTitle": "Wonder Woman",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/v4ncgZjG2Zu8ZW5al1vIZTsSjqX.jpg",
+          "backdropPath": "/AaABt75ZzfMGrscUR2seabz4PEX.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 436969,
+          "title": "X特遣队：全员集结",
+          "originalTitle": "The Suicide Squad",
+          "year": 2021,
+          "mediaType": "movie",
+          "posterPath": "/q61qEyssk2ku3okWICKArlAdhBn.jpg",
+          "backdropPath": "/rAgsOIhqRS6tUthmHoqnqh9PIAE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 464052,
+          "title": "神奇女侠1984",
+          "originalTitle": "Wonder Woman 1984",
+          "year": 2020,
+          "mediaType": "movie",
+          "posterPath": "/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg",
+          "backdropPath": "/XSTGtPVegdHD1xy5GPuK0tURTQ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 297762,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c43",
+      "name": "福克斯探照灯",
+      "originalName": "Fox Searchlight Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        43
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/4RgIPr55kBakgupWkzdDxqXJEqr.png",
+      "backdropPath": "/wCHJuJwEfOrrykgDas8T4m79Bzs.jpg",
+      "description": "代表作《性别之战》",
+      "themeColor": "#492543",
+      "sortOrder": 24,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 369192,
+          "title": "性别之战",
+          "originalTitle": "Battle of the Sexes",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/fWy0A3VojTCb0S2MKtEJjpquubF.jpg",
+          "backdropPath": "/wCHJuJwEfOrrykgDas8T4m79Bzs.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 515001,
+          "title": "乔乔的异想世界",
+          "originalTitle": "Jojo Rabbit",
+          "year": 2019,
+          "mediaType": "movie",
+          "posterPath": "/1mqL7VG4Ix8wmxwypmCA1HTHBky.jpg",
+          "backdropPath": "/lTyikzfGgRX5ZqIfVeT26APYfRL.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 567609,
+          "title": "准备好了没",
+          "originalTitle": "Ready or Not",
+          "year": 2019,
+          "mediaType": "movie",
+          "posterPath": "/oJD9KQFoObZmxAS1je56SIFVNJt.jpg",
+          "backdropPath": "/oJ1MIABA0WF0a7MDVQnnMvBdex8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 369192,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c194232",
+      "name": "苹果影业",
+      "originalName": "Apple Studios",
+      "aliases": [],
+      "categories": [
+        "流媒体"
+      ],
+      "companyIds": [
+        194232
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/oE7H93u8sy5vvW5EH3fpCp68vvB.png",
+      "backdropPath": "/acvE3RWjDLgvbL2RtcyzkrsAyNV.jpg",
+      "description": "代表作《花月杀手》",
+      "themeColor": "#223C60",
+      "sortOrder": 25,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 466420,
+          "title": "花月杀手",
+          "originalTitle": "Killers of the Flower Moon",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/dB6Krk806zeqd0YNp2ngQ9zXteH.jpg",
+          "backdropPath": "/acvE3RWjDLgvbL2RtcyzkrsAyNV.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 753342,
+          "title": "拿破仑",
+          "originalTitle": "Napoleon",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/ytFOXyghxLzAM4KZyazDdEkM66q.jpg",
+          "backdropPath": "/ye63eA7UvKDgUPcTbfQZezIA7cF.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 950396,
+          "title": "峡谷",
+          "originalTitle": "The Gorge",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/7iMBZzVZtG0oBug4TfqDb9ZxAOa.jpg",
+          "backdropPath": "/9nhjGaFLKtddDPtPaX5EmKqsWdH.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 466420,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c21",
+      "name": "米高梅",
+      "originalName": "Metro-Goldwyn-Mayer",
+      "aliases": [
+        "MGM"
+      ],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        21
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/usUnaYV6hQnlVAXP6r4HwrlLFPG.png",
+      "backdropPath": "/k24eZq5I3jyz4htPkZCRpnUmBzE.jpg",
+      "description": "代表作《你的错误》",
+      "themeColor": "#235247",
+      "sortOrder": 26,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1156593,
+          "title": "你的错误",
+          "originalTitle": "Culpa tuya",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/1sQA7lfcF9yUyoLYC0e6Zo3jmxE.jpg",
+          "backdropPath": "/k24eZq5I3jyz4htPkZCRpnUmBzE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 333484,
+          "title": "豪勇七蛟龙",
+          "originalTitle": "The Magnificent Seven",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/ezcS78TIjgr85pVdaPDd2rSPVNs.jpg",
+          "backdropPath": "/8GXri7UnwE7dVNfUAZVDn7Z8UBZ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1156593,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c5822",
+      "name": "东映",
+      "originalName": "Toei Company",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        5822
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/qyTbRgCyU9NLKvKaiQVbadtr7RY.png",
+      "backdropPath": "/Ag74mpWmM9JWCOIh9i7QJxTagj8.jpg",
+      "description": "代表作《我推的孩子：最终章》",
+      "themeColor": "#51416D",
+      "sortOrder": 27,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1235431,
+          "title": "我推的孩子：最终章",
+          "originalTitle": "【推しの子】-The Final Act-",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/zEHdxq1cFaR7cC4AnGeeAG18FeT.jpg",
+          "backdropPath": "/Ag74mpWmM9JWCOIh9i7QJxTagj8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 900667,
+          "title": "航海王：红发歌姬",
+          "originalTitle": "ONE PIECE FILM RED",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/ogDXuVkO92GcETZfSofXXemw7gb.jpg",
+          "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1235431,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c923",
+      "name": "传奇影业",
+      "originalName": "Legendary Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        923
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/5UQsZrfbfG2dYJbx8DxfoTr2Bvu.png",
+      "backdropPath": "/jks6QgJjsaDC5iT6bxLsSS0eo6L.jpg",
+      "description": "代表作《金刚：骷髅岛》",
+      "themeColor": "#632E43",
+      "sortOrder": 28,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 293167,
+          "title": "金刚：骷髅岛",
+          "originalTitle": "Kong: Skull Island",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/r2517Vz9EhDhj88qwbDVj8DCRZN.jpg",
+          "backdropPath": "/jks6QgJjsaDC5iT6bxLsSS0eo6L.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 950387,
+          "title": "我的世界大电影",
+          "originalTitle": "A Minecraft Movie",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg",
+          "backdropPath": "/2Nti3gYAX513wvhp8IiLL6ZDyOm.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 293167,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c491",
+      "name": "顶峰娱乐",
+      "originalName": "Summit Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        491
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/5LvDUt3KmvRnXQ4NrdWJYHeuA8J.png",
+      "backdropPath": "/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+      "description": "代表作《爱乐之城》",
+      "themeColor": "#244451",
+      "sortOrder": 29,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 313369,
+          "title": "爱乐之城",
+          "originalTitle": "La La Land",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+          "backdropPath": "/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 324786,
+          "title": "血战钢锯岭",
+          "originalTitle": "Hacksaw Ridge",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/jhWbYeUNOA5zAb6ufK6pXQFXqTX.jpg",
+          "backdropPath": "/vDKRMZGFTKP9nQolzeSB1rB1w6p.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 313369,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3341",
+      "name": "富士电视台",
+      "originalName": "Fuji Television Network",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        3341
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/dTG5dXE1kU2mpmL9BNnraffckLU.png",
+      "backdropPath": "/z9ft5HYHzWcasR6SGcgeluxTznB.jpg",
+      "description": "代表作《欢乐好声音》",
+      "themeColor": "#56432F",
+      "sortOrder": 30,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 335797,
+          "title": "欢乐好声音",
+          "originalTitle": "Sing",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/xviEKU073QAzeFRzWDdW9xDHPbB.jpg",
+          "backdropPath": "/z9ft5HYHzWcasR6SGcgeluxTznB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 900667,
+          "title": "航海王：红发歌姬",
+          "originalTitle": "ONE PIECE FILM RED",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/ogDXuVkO92GcETZfSofXXemw7gb.jpg",
+          "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 335797,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c9996",
+      "name": "辛考皮",
+      "originalName": "Syncopy",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        9996
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/3tvBqYsBhxWeHlu62SIJ1el93O7.png",
+      "backdropPath": "/ddIkmH3TpR6XSc47jj0BrGK5Rbz.jpg",
+      "description": "代表作《敦刻尔克》",
+      "themeColor": "#492543",
+      "sortOrder": 31,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 374720,
+          "title": "敦刻尔克",
+          "originalTitle": "Dunkirk",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg",
+          "backdropPath": "/ddIkmH3TpR6XSc47jj0BrGK5Rbz.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 872585,
+          "title": "奥本海默",
+          "originalTitle": "Oppenheimer",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+          "backdropPath": "/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 374720,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c56",
+      "name": "安培林娱乐",
+      "originalName": "Amblin Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        56
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/cEaxANEisCqeEoRvODv2dO1I0iI.png",
+      "backdropPath": "/zb6fM1CX41D9rF9hdgclu0peUmy.jpg",
+      "description": "代表作《辛德勒的名单》",
+      "themeColor": "#223C60",
+      "sortOrder": 32,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 424,
+          "title": "辛德勒的名单",
+          "originalTitle": "Schindler's List",
+          "year": 1993,
+          "mediaType": "movie",
+          "posterPath": "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+          "backdropPath": "/zb6fM1CX41D9rF9hdgclu0peUmy.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 857,
+          "title": "拯救大兵瑞恩",
+          "originalTitle": "Saving Private Ryan",
+          "year": 1998,
+          "mediaType": "movie",
+          "posterPath": "/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg",
+          "backdropPath": "/rW2xRFlJRbTnBJlQTSjQmjevIwb.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 424,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3464",
+      "name": "疯房子动画",
+      "originalName": "Madhouse",
+      "aliases": [
+        "MADHOUSE"
+      ],
+      "categories": [
+        "动画",
+        "日韩"
+      ],
+      "companyIds": [
+        3464
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/9k0nr75nwnNeT2MHerf1OXJN0hj.png",
+      "backdropPath": "/wsE1ScIiFdKl9RLuaI8pTn4rjxR.jpg",
+      "description": "代表作《死亡笔记特别篇》",
+      "themeColor": "#235247",
+      "sortOrder": 33,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 51482,
+          "title": "死亡笔记特别篇",
+          "originalTitle": "DEATH NOTE リライト ～幻視する神～",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/qDhbGqjZ7yFwa7FMIzuiQTQMfEQ.jpg",
+          "backdropPath": "/wsE1ScIiFdKl9RLuaI8pTn4rjxR.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 68555,
+          "title": "死亡笔记特别篇2",
+          "originalTitle": "デスノート：リライト2 Lを継ぐ者",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/uyez2cXhVwgEAakW5bHSscoFlF5.jpg",
+          "backdropPath": "/an8OJ9L1TkNB5pLkzbyf0LNfoXz.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 51482,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c127541",
+      "name": "Climax Studios",
+      "originalName": "Climax Studios",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        127541
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/Aq35mXuZv7lhPm8a60YKRaB9Vek.png",
+      "backdropPath": "/f2tgUFZC6TKqQDshRBW19zvmk7X.jpg",
+      "description": "代表作《이 별에 필요한》",
+      "themeColor": "#51416D",
+      "sortOrder": 34,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1165642,
+          "title": "이 별에 필요한",
+          "originalTitle": "이 별에 필요한",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/dXlUIfwejWa9YvugU9V773dUASY.jpg",
+          "backdropPath": "/f2tgUFZC6TKqQDshRBW19zvmk7X.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1165642,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c86981",
+      "name": "SLL",
+      "originalName": "SLL",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        86981
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/8FwCT7KohE031xFLBeRMZlbuzSr.png",
+      "backdropPath": "/f2tgUFZC6TKqQDshRBW19zvmk7X.jpg",
+      "description": "代表作《이 별에 필요한》",
+      "themeColor": "#632E43",
+      "sortOrder": 35,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1165642,
+          "title": "이 별에 필요한",
+          "originalTitle": "이 별에 필요한",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/dXlUIfwejWa9YvugU9V773dUASY.jpg",
+          "backdropPath": "/f2tgUFZC6TKqQDshRBW19zvmk7X.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1165642,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c8870",
+      "name": "威望国际",
+      "originalName": "CatchPlay",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "华语",
+        "台湾"
+      ],
+      "companyIds": [
+        8870
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/f2hj6ssc0KBRSafGnycnN5A1aGF.png",
+      "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+      "description": "代表作《荒野猎人》",
+      "themeColor": "#244451",
+      "sortOrder": 36,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 281957,
+          "title": "荒野猎人",
+          "originalTitle": "The Revenant",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
+          "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 44835,
+          "title": "海瑟",
+          "originalTitle": "Hesher",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 281957,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c81620",
+      "name": "腾讯影业",
+      "originalName": "Tencent Pictures",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "华语"
+      ],
+      "companyIds": [
+        81620
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/7LkIVuWBVScdujpKhBPx1TMnPQE.png",
+      "backdropPath": "/jks6QgJjsaDC5iT6bxLsSS0eo6L.jpg",
+      "description": "代表作《金刚：骷髅岛》",
+      "themeColor": "#56432F",
+      "sortOrder": 37,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 293167,
+          "title": "金刚：骷髅岛",
+          "originalTitle": "Kong: Skull Island",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/r2517Vz9EhDhj88qwbDVj8DCRZN.jpg",
+          "backdropPath": "/jks6QgJjsaDC5iT6bxLsSS0eo6L.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 293167,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c5542",
+      "name": "东映动画",
+      "originalName": "Toei Animation",
+      "aliases": [],
+      "categories": [
+        "动画",
+        "日韩"
+      ],
+      "companyIds": [
+        5542
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/ayE4LIqoAWotavo7xdvYngwqGML.png",
+      "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+      "description": "代表作《航海王：红发歌姬》",
+      "themeColor": "#492543",
+      "sortOrder": 38,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 900667,
+          "title": "航海王：红发歌姬",
+          "originalTitle": "ONE PIECE FILM RED",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/ogDXuVkO92GcETZfSofXXemw7gb.jpg",
+          "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 900667,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c155586",
+      "name": "万代",
+      "originalName": "Bandai",
+      "aliases": [],
+      "categories": [
+        "动画",
+        "日韩"
+      ],
+      "companyIds": [
+        155586
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/rogLuRSNdqLI9r29ZCzD0i0kfJW.png",
+      "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+      "description": "代表作《航海王：红发歌姬》",
+      "themeColor": "#223C60",
+      "sortOrder": 39,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 900667,
+          "title": "航海王：红发歌姬",
+          "originalTitle": "ONE PIECE FILM RED",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/ogDXuVkO92GcETZfSofXXemw7gb.jpg",
+          "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 900667,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c216687",
+      "name": "Domain Entertainment",
+      "originalName": "Domain Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        216687
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/kKVYqekveOvLK1IgqdJojLjQvtu.png",
+      "backdropPath": "/iveeHEGtkq0dBJZtOcoK650sZ6x.jpg",
+      "description": "代表作《The Alto Knights》",
+      "themeColor": "#235247",
+      "sortOrder": 40,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1013601,
+          "title": "The Alto Knights",
+          "originalTitle": "The Alto Knights",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/95KmR0xNuZZ6DNESDwLKWGIBvMg.jpg",
+          "backdropPath": "/iveeHEGtkq0dBJZtOcoK650sZ6x.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1195506,
+          "title": "无痛凯恩",
+          "originalTitle": "Novocaine",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/xmMHGz9dVRaMY6rRAlEX4W0Wdhm.jpg",
+          "backdropPath": "/sNx1A3822kEbqeUxvo5A08o4N7o.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1233413,
+          "title": "罪人",
+          "originalTitle": "Sinners",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/yqsCU5XOP2mkbFamzAqbqntmfav.jpg",
+          "backdropPath": "/nAxGnGHOsfzufThz20zgmRwKur3.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1013601,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c22213",
+      "name": "TSG Entertainment",
+      "originalName": "TSG Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        22213
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/qx9K6bFWJupwde0xQDwOvXkOaL8.png",
+      "backdropPath": "/vHJlbhsXrZ5yrO2KqCbGSIU6fRX.jpg",
+      "description": "代表作《移动迷宫》",
+      "themeColor": "#51416D",
+      "sortOrder": 41,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 198663,
+          "title": "移动迷宫",
+          "originalTitle": "The Maze Runner",
+          "year": 2014,
+          "mediaType": "movie",
+          "posterPath": "/ode14q7WtDugFDp78fo9lCsmay9.jpg",
+          "backdropPath": "/vHJlbhsXrZ5yrO2KqCbGSIU6fRX.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 281338,
+          "title": "猩球崛起3：终极之战",
+          "originalTitle": "War for the Planet of the Apes",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/mMA1qhBFgZX8O36qPPTC016kQl1.jpg",
+          "backdropPath": "/ulMscezy9YX0bhknvJbZoUgQxO5.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 320288,
+          "title": "X战警：黑凤凰",
+          "originalTitle": "Dark Phoenix",
+          "year": 2019,
+          "mediaType": "movie",
+          "posterPath": "/cCTJPelKGLhALq3r51A9uMonxKj.jpg",
+          "backdropPath": "/cjRUhKyt2Jo3V1KNzc5tpPNfccG.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 198663,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c2527",
+      "name": "Marc Platt Productions",
+      "originalName": "Marc Platt Productions",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        2527
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/osO7TGmlRMistSQ5JZusPhbKUHk.png",
+      "backdropPath": "/7HqLLVjdjhXS0Qoz1SgZofhkIpE.jpg",
+      "description": "代表作《驯龙高手》",
+      "themeColor": "#632E43",
+      "sortOrder": 42,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1087192,
+          "title": "驯龙高手",
+          "originalTitle": "How to Train Your Dragon",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/3lwlJL8aW6Wor9tKvME8VoMnBkn.jpg",
+          "backdropPath": "/7HqLLVjdjhXS0Qoz1SgZofhkIpE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 313369,
+          "title": "爱乐之城",
+          "originalTitle": "La La Land",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+          "backdropPath": "/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 402431,
+          "title": "魔法坏女巫",
+          "originalTitle": "Wicked",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/xDGbZ0JJ3mYaGKy4Nzd9Kph6M9L.jpg",
+          "backdropPath": "/uKb22E0nlzr914bA9KyA5CVCOlV.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1087192,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c507",
+      "name": "Atlas Entertainment",
+      "originalName": "Atlas Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        507
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/aRmHe6GWxYMRCQljF75rn2B9Gv8.png",
+      "backdropPath": "/AaABt75ZzfMGrscUR2seabz4PEX.jpg",
+      "description": "代表作《神奇女侠》",
+      "themeColor": "#244451",
+      "sortOrder": 43,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 297762,
+          "title": "神奇女侠",
+          "originalTitle": "Wonder Woman",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/v4ncgZjG2Zu8ZW5al1vIZTsSjqX.jpg",
+          "backdropPath": "/AaABt75ZzfMGrscUR2seabz4PEX.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 436969,
+          "title": "X特遣队：全员集结",
+          "originalTitle": "The Suicide Squad",
+          "year": 2021,
+          "mediaType": "movie",
+          "posterPath": "/q61qEyssk2ku3okWICKArlAdhBn.jpg",
+          "backdropPath": "/rAgsOIhqRS6tUthmHoqnqh9PIAE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 464052,
+          "title": "神奇女侠1984",
+          "originalTitle": "Wonder Woman 1984",
+          "year": 2020,
+          "mediaType": "movie",
+          "posterPath": "/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg",
+          "backdropPath": "/XSTGtPVegdHD1xy5GPuK0tURTQ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 297762,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c7076",
+      "name": "Chernin Entertainment",
+      "originalName": "Chernin Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        7076
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/8BFxn9NUWSgp0ndih569Gm62xiC.png",
+      "backdropPath": "/qspghhpOyaBGgZDJoCbV2o9WNMU.jpg",
+      "description": "代表作《恐惧街：舞会王后》",
+      "themeColor": "#56432F",
+      "sortOrder": 44,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1001414,
+          "title": "恐惧街：舞会王后",
+          "originalTitle": "Fear Street: Prom Queen",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/gevScWYkF8l5i9NjFSXo8HfPNyy.jpg",
+          "backdropPath": "/qspghhpOyaBGgZDJoCbV2o9WNMU.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 281338,
+          "title": "猩球崛起3：终极之战",
+          "originalTitle": "War for the Planet of the Apes",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/mMA1qhBFgZX8O36qPPTC016kQl1.jpg",
+          "backdropPath": "/ulMscezy9YX0bhknvJbZoUgQxO5.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 381284,
+          "title": "隐藏人物",
+          "originalTitle": "Hidden Figures",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/9lfz2W2uGjyow3am00rsPJ8iOyq.jpg",
+          "backdropPath": "/rfkIeCaIHhN3K5wjJJqKmfUjYp8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1001414,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c32485",
+      "name": "Pokeepsie Films",
+      "originalName": "Pokeepsie Films",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        32485
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/fVXreZkiJTOq1cCi6htSQlPSy7R.png",
+      "backdropPath": "/oz4U9eA6ilYf1tyiVuGmkftdLac.jpg",
+      "description": "代表作《我的错误》",
+      "themeColor": "#492543",
+      "sortOrder": 45,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1010581,
+          "title": "我的错误",
+          "originalTitle": "Culpa mía",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/w46Vw536HwNnEzOa7J24YH9DPRS.jpg",
+          "backdropPath": "/oz4U9eA6ilYf1tyiVuGmkftdLac.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1156593,
+          "title": "你的错误",
+          "originalTitle": "Culpa tuya",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/1sQA7lfcF9yUyoLYC0e6Zo3jmxE.jpg",
+          "backdropPath": "/k24eZq5I3jyz4htPkZCRpnUmBzE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1294203,
+          "title": "我的错误：伦敦版",
+          "originalTitle": "My Fault: London",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/ttN5D6GKOwKWHmCzDGctAvaNMAi.jpg",
+          "backdropPath": "/uJK0jjJ8QDOQw5lcNBwu059ht4D.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1010581,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c23008",
+      "name": "87Eleven",
+      "originalName": "87Eleven",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        23008
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/5SarYupipdiejsEqUkwu1SpYfru.png",
+      "backdropPath": "/fog8Vbeg1KOZAucucPxgYpXJ0a0.jpg",
+      "description": "代表作《Wick Is Pain》",
+      "themeColor": "#223C60",
+      "sortOrder": 46,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1472668,
+          "title": "Wick Is Pain",
+          "originalTitle": "Wick Is Pain",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/ctZ9bjmCYyfFt3cUepc9axr0zHs.jpg",
+          "backdropPath": "/fog8Vbeg1KOZAucucPxgYpXJ0a0.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 541671,
+          "title": "疾速追杀：芭蕾杀姬",
+          "originalTitle": "Ballerina",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/mKp4euM5Cv3m2U1Vmby3OGwcD5y.jpg",
+          "backdropPath": "/5IbxcBXZ5EhVAttfNDMPncikudr.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 603692,
+          "title": "疾速追杀4",
+          "originalTitle": "John Wick: Chapter 4",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+          "backdropPath": "/7I6VUdPj6tQECNHdviJkUHD2u89.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1472668,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c1778",
+      "name": "dentsu",
+      "originalName": "dentsu",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        1778
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/b5rT6VbYza3LyfltCmz1OcqzWJM.png",
+      "backdropPath": "/z9ft5HYHzWcasR6SGcgeluxTznB.jpg",
+      "description": "代表作《欢乐好声音》",
+      "themeColor": "#235247",
+      "sortOrder": 47,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 335797,
+          "title": "欢乐好声音",
+          "originalTitle": "Sing",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/xviEKU073QAzeFRzWDdW9xDHPbB.jpg",
+          "backdropPath": "/z9ft5HYHzWcasR6SGcgeluxTznB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 438695,
+          "title": "欢乐好声音2",
+          "originalTitle": "Sing 2",
+          "year": 2021,
+          "mediaType": "movie",
+          "posterPath": "/aWeKITRFbbwY8txG5uCj4rMCfSP.jpg",
+          "backdropPath": "/ztiFxuG0gC6wQ8y7JZFYbCQyN4Y.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 900667,
+          "title": "航海王：红发歌姬",
+          "originalTitle": "ONE PIECE FILM RED",
+          "year": 2022,
+          "mediaType": "movie",
+          "posterPath": "/ogDXuVkO92GcETZfSofXXemw7gb.jpg",
+          "backdropPath": "/wghKvEjM7UzQzQcKnGbDjOyQO13.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 335797,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c333",
+      "name": "Original Film",
+      "originalName": "Original Film",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        333
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/5xUJfzPZ8jWJUDzYtIeuPO4qPIa.png",
+      "backdropPath": "/4XM8DUTQb3lhLemJC51Jx4a2EuA.jpg",
+      "description": "代表作《速度与激情10》",
+      "themeColor": "#51416D",
+      "sortOrder": 48,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 385687,
+          "title": "速度与激情10",
+          "originalTitle": "Fast X",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/fiVW06jE7z9YnO4trhaMEdclSiC.jpg",
+          "backdropPath": "/4XM8DUTQb3lhLemJC51Jx4a2EuA.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 7451,
+          "title": "极限特工",
+          "originalTitle": "xXx",
+          "year": 2002,
+          "mediaType": "movie",
+          "posterPath": "/xeEw3eLeSFmJgXZzmF2Efww0q3s.jpg",
+          "backdropPath": "/qwK9soQmmJ7kRdjLZVXblw3g7AQ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 939243,
+          "title": "刺猬索尼克3",
+          "originalTitle": "Sonic the Hedgehog 3",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
+          "backdropPath": "/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 385687,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c94",
+      "name": "ARTE France Cinéma",
+      "originalName": "ARTE France Cinéma",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        94
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/huC7HqorvUThGIrENrbcHmQVUA0.png",
+      "backdropPath": "/x0pkoGlwWdkzRxgQioD3cUG0awu.jpg",
+      "description": "代表作《我仍在此》",
+      "themeColor": "#632E43",
+      "sortOrder": 49,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1000837,
+          "title": "我仍在此",
+          "originalTitle": "Ainda Estou Aqui",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/gZnsMbhCvhzAQlKaVpeFRHYjGyb.jpg",
+          "backdropPath": "/x0pkoGlwWdkzRxgQioD3cUG0awu.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 823219,
+          "title": "猫猫的奇幻漂流",
+          "originalTitle": "Straume",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/imKSymKBK7o73sajciEmndJoVkR.jpg",
+          "backdropPath": "/b3mdmjYTEL70j7nuXATUAD9qgu4.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1000837,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c10039",
+      "name": "Anonymous Content",
+      "originalName": "Anonymous Content",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        10039
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/b8w4LldQolMKiLZw4FQJBcXSDGI.png",
+      "backdropPath": "/l7ALkJVMmUJStRAn2Jm4HgPyjGm.jpg",
+      "description": "代表作《Pangolin: Kulu's Journey》",
+      "themeColor": "#244451",
+      "sortOrder": 50,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1086637,
+          "title": "Pangolin: Kulu's Journey",
+          "originalTitle": "Pangolin: Kulu's Journey",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/y4QH9sXtNXER9ReVtR0RZ97EcaG.jpg",
+          "backdropPath": "/l7ALkJVMmUJStRAn2Jm4HgPyjGm.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 281957,
+          "title": "荒野猎人",
+          "originalTitle": "The Revenant",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
+          "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1086637,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c126588",
+      "name": "Radio Silence",
+      "originalName": "Radio Silence",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        126588
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/cNhOITS96oOV7SCgUHxvZlWRecx.png",
+      "backdropPath": "/aESb695wTIF0tB7RTGRebnYrjFK.jpg",
+      "description": "代表作《青春之泉》",
+      "themeColor": "#56432F",
+      "sortOrder": 51,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1098006,
+          "title": "青春之泉",
+          "originalTitle": "Fountain of Youth",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/4iWjGghUj2uyHo2Hyw8NFBvsNGm.jpg",
+          "backdropPath": "/aESb695wTIF0tB7RTGRebnYrjFK.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 567609,
+          "title": "准备好了没",
+          "originalTitle": "Ready or Not",
+          "year": 2019,
+          "mediaType": "movie",
+          "posterPath": "/oJD9KQFoObZmxAS1je56SIFVNJt.jpg",
+          "backdropPath": "/oJ1MIABA0WF0a7MDVQnnMvBdex8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1098006,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c83",
+      "name": "France 2 Cinéma",
+      "originalName": "France 2 Cinéma",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        83
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/9OQ0rm55xtlgX7KcAKMUePJSrQc.png",
+      "backdropPath": "/lS49jyUZg9xHfelHMsmL3o3H6rq.jpg",
+      "description": "代表作《Les femmes au balcon》",
+      "themeColor": "#492543",
+      "sortOrder": 52,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1112466,
+          "title": "Les femmes au balcon",
+          "originalTitle": "Les femmes au balcon",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/rEgAdJtf8S8JgUG2NJoWiRvpTz.jpg",
+          "backdropPath": "/lS49jyUZg9xHfelHMsmL3o3H6rq.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 959604,
+          "title": "狂爱",
+          "originalTitle": "L'Amour ouf",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/yu9dRyKcUHTfKcqsomUtpord4t3.jpg",
+          "backdropPath": "/lBcXozUeABairkTavz3X3ZAtOL0.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1112466,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c11565",
+      "name": "The Safran Company",
+      "originalName": "The Safran Company",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        11565
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/S74cHHbIrdmb5M51Pft72Uo9Gz.png",
+      "backdropPath": "/6dC7ULfiutxwEAs7LjWHL2Tc7Zv.jpg",
+      "description": "代表作《猴子》",
+      "themeColor": "#223C60",
+      "sortOrder": 53,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1124620,
+          "title": "猴子",
+          "originalTitle": "The Monkey",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/yYa8Onk9ow7ukcnfp2QWVvjWYel.jpg",
+          "backdropPath": "/6dC7ULfiutxwEAs7LjWHL2Tc7Zv.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 436969,
+          "title": "X特遣队：全员集结",
+          "originalTitle": "The Suicide Squad",
+          "year": 2021,
+          "mediaType": "movie",
+          "posterPath": "/q61qEyssk2ku3okWICKArlAdhBn.jpg",
+          "backdropPath": "/rAgsOIhqRS6tUthmHoqnqh9PIAE.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1124620,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3431",
+      "name": "Lifetime",
+      "originalName": "Lifetime",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        3431
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/bVTF0p5xlPfQhQIuBLr9BFtrKip.png",
+      "backdropPath": "/7VSh4KRB38gs4t4Dlub8GwXNUub.jpg",
+      "description": "代表作《Blue Lagoon: The Awakening》",
+      "themeColor": "#235247",
+      "sortOrder": 54,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 115290,
+          "title": "Blue Lagoon: The Awakening",
+          "originalTitle": "Blue Lagoon: The Awakening",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "/ptsBY9Aqo4Mn0V1krI5s8WfFxzW.jpg",
+          "backdropPath": "/7VSh4KRB38gs4t4Dlub8GwXNUub.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 375846,
+          "title": "Bad Sister",
+          "originalTitle": "Bad Sister",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/jKrIlgfJPIWNeowaOZPBZuOPmq0.jpg",
+          "backdropPath": "/8Sh04np6IA2shSycI9uy5xrjC6I.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 115290,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c22146",
+      "name": "Black Bear Pictures",
+      "originalName": "Black Bear Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        22146
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/v37N1mFeXNQfvPankg3feBhVvM7.png",
+      "backdropPath": "/fTrQsdMS2MUw00RnzH0r3JWHhts.jpg",
+      "description": "代表作《A Working Man》",
+      "themeColor": "#51416D",
+      "sortOrder": 55,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1197306,
+          "title": "A Working Man",
+          "originalTitle": "A Working Man",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/6FRFIogh3zFnVWn7Z6zcYnIbRcX.jpg",
+          "backdropPath": "/fTrQsdMS2MUw00RnzH0r3JWHhts.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 799583,
+          "title": "绝密型战",
+          "originalTitle": "The Ministry of Ungentlemanly Warfare",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/8aF0iAKH9MJMYAZdi0Slg77RYa2.jpg",
+          "backdropPath": "/jLRtQNOwA0ul2gnRoZ0QjNwMUN1.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1197306,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c829",
+      "name": "Vertigo Entertainment",
+      "originalName": "Vertigo Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        829
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/aXqwCvJSCDbTclkxAYfsT1l4Dsa.png",
+      "backdropPath": "/icFWIk1KfkWLZnugZAJEDauNZ94.jpg",
+      "description": "代表作《直到黎明》",
+      "themeColor": "#632E43",
+      "sortOrder": 56,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1232546,
+          "title": "直到黎明",
+          "originalTitle": "Until Dawn",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/juA4IWO52Fecx8lhAsxmDgy3M3.jpg",
+          "backdropPath": "/icFWIk1KfkWLZnugZAJEDauNZ94.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 950387,
+          "title": "我的世界大电影",
+          "originalTitle": "A Minecraft Movie",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg",
+          "backdropPath": "/2Nti3gYAX513wvhp8IiLL6ZDyOm.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1232546,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c284",
+      "name": "DNA Films",
+      "originalName": "DNA Films",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        284
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/6a26if3IKy7mlrQuGHHVp6ufQtF.png",
+      "backdropPath": "/cJvUJEEQ86LSjl4gFLkYpdCJC96.jpg",
+      "description": "代表作《Warfare》",
+      "themeColor": "#244451",
+      "sortOrder": 57,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1241436,
+          "title": "Warfare",
+          "originalTitle": "Warfare",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/srj9rYrjefyWqkLc6l2xjTGeBGO.jpg",
+          "backdropPath": "/cJvUJEEQ86LSjl4gFLkYpdCJC96.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 929590,
+          "title": "美国内战",
+          "originalTitle": "Civil War",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/sh7Rg8Er3tFcN9BpKIPOMvALgZd.jpg",
+          "backdropPath": "/en3GU5uGkKaYmSyetHV4csHHiH3.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1241436,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c89394",
+      "name": "RadicalMedia",
+      "originalName": "RadicalMedia",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        89394
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/m1Hku3PhgdsQiPO8uVe7szyrxAb.png",
+      "backdropPath": "/zDeysedOIBBJ5487HQRr0hf9aWP.jpg",
+      "description": "代表作《Bono: Stories of Surrender》",
+      "themeColor": "#56432F",
+      "sortOrder": 58,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1440718,
+          "title": "Bono: Stories of Surrender",
+          "originalTitle": "Bono: Stories of Surrender",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/ctofSj5nMQDtB1q9TdIQx30P3bY.jpg",
+          "backdropPath": "/zDeysedOIBBJ5487HQRr0hf9aWP.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 1475666,
+          "title": "The Seat",
+          "originalTitle": "The Seat",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/dvhMN5xl8ZdkTnvCJMQVUlwD5iv.jpg",
+          "backdropPath": "/3DjXyB6ZYYYRGWujiFUDMfAiSP9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1440718,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c1645",
+      "name": "Scott Free Productions",
+      "originalName": "Scott Free Productions",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        1645
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/6Ry6uNBaa0IbbSs1XYIgX5DkA9r.png",
+      "backdropPath": "/kP8rK9dGS1pr0HrnmXfIi2heWjo.jpg",
+      "description": "代表作《天国王朝》",
+      "themeColor": "#492543",
+      "sortOrder": 59,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1495,
+          "title": "天国王朝",
+          "originalTitle": "Kingdom of Heaven",
+          "year": 2005,
+          "mediaType": "movie",
+          "posterPath": "/rNaBe4TwbMef71sgscqabpGKsxh.jpg",
+          "backdropPath": "/kP8rK9dGS1pr0HrnmXfIi2heWjo.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 855,
+          "title": "黑鹰坠落",
+          "originalTitle": "Black Hawk Down",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "/imGygQbmuc7gC1JZiAVhJLsUWXq.jpg",
+          "backdropPath": "/7jaNOECZG8uS1tlq69HsY5xY8P9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 1495,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c308",
+      "name": "The Weinstein Company",
+      "originalName": "The Weinstein Company",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        308
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/e8F3mQM7DkJ5SfYYDp8FYzPBOGX.png",
+      "backdropPath": "/hg0MTIFs49ef179C9Y1HRtzqbbK.jpg",
+      "description": "代表作《无耻混蛋》",
+      "themeColor": "#223C60",
+      "sortOrder": 60,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 16869,
+          "title": "无耻混蛋",
+          "originalTitle": "Inglourious Basterds",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/7sfbEnaARXDDhKm0CZ7D7uc2sbo.jpg",
+          "backdropPath": "/hg0MTIFs49ef179C9Y1HRtzqbbK.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 68718,
+          "title": "被解救的姜戈",
+          "originalTitle": "Django Unchained",
+          "year": 2012,
+          "mediaType": "movie",
+          "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
+          "backdropPath": "/2oZklIzUbvZXXzIFzv7Hi68d6xf.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 16869,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c59",
+      "name": "A Band Apart",
+      "originalName": "A Band Apart",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        59
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/b1tj5EWcFQLYaQrw1D9V4s8kUgN.png",
+      "backdropPath": "/hg0MTIFs49ef179C9Y1HRtzqbbK.jpg",
+      "description": "代表作《无耻混蛋》",
+      "themeColor": "#235247",
+      "sortOrder": 61,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 16869,
+          "title": "无耻混蛋",
+          "originalTitle": "Inglourious Basterds",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/7sfbEnaARXDDhKm0CZ7D7uc2sbo.jpg",
+          "backdropPath": "/hg0MTIFs49ef179C9Y1HRtzqbbK.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 680,
+          "title": "低俗小说",
+          "originalTitle": "Pulp Fiction",
+          "year": 1994,
+          "mediaType": "movie",
+          "posterPath": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+          "backdropPath": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 16869,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c562",
+      "name": "Appian Way",
+      "originalName": "Appian Way",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        562
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/azANEzu3H3Kztzt63sdjvlzxhuB.png",
+      "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+      "description": "代表作《荒野猎人》",
+      "themeColor": "#51416D",
+      "sortOrder": 62,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 281957,
+          "title": "荒野猎人",
+          "originalTitle": "The Revenant",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
+          "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 466420,
+          "title": "花月杀手",
+          "originalTitle": "Killers of the Flower Moon",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/dB6Krk806zeqd0YNp2ngQ9zXteH.jpg",
+          "backdropPath": "/acvE3RWjDLgvbL2RtcyzkrsAyNV.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 281957,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c41624",
+      "name": "RatPac Entertainment",
+      "originalName": "RatPac Entertainment",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        41624
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/wzKxIeQKlMP0y5CaAw25MD6EQmf.png",
+      "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+      "description": "代表作《荒野猎人》",
+      "themeColor": "#632E43",
+      "sortOrder": 63,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 281957,
+          "title": "荒野猎人",
+          "originalTitle": "The Revenant",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
+          "backdropPath": "/sGOw65ZmfgGfistCjuNsazjs6j9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 302946,
+          "title": "会计刺客",
+          "originalTitle": "The Accountant",
+          "year": 2016,
+          "mediaType": "movie",
+          "posterPath": "/fceheXB5fC4WrLVuWJ6OZv9FXYr.jpg",
+          "backdropPath": "/dTGECn8He16tZeBHQTLf6rVydE8.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 281957,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c84041",
+      "name": "Pascal Pictures",
+      "originalName": "Pascal Pictures",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        84041
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/nw4kyc29QRpNtFbdsBHkRSFavvt.png",
+      "backdropPath": "/tPpYGm2mVecue7Bk3gNVoSPA5qn.jpg",
+      "description": "代表作《蜘蛛侠：英雄归来》",
+      "themeColor": "#244451",
+      "sortOrder": 64,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 315635,
+          "title": "蜘蛛侠：英雄归来",
+          "originalTitle": "Spider-Man: Homecoming",
+          "year": 2017,
+          "mediaType": "movie",
+          "posterPath": "/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+          "backdropPath": "/tPpYGm2mVecue7Bk3gNVoSPA5qn.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 912649,
+          "title": "毒液：最后一舞",
+          "originalTitle": "Venom: The Last Dance",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg",
+          "backdropPath": "/3V4kLQg0kSqPLctI5ziYWabAZYF.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 315635,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3281",
+      "name": "GK Films",
+      "originalName": "GK Films",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        3281
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/pfmb82VUfN9VKB1YuBSY69WVNVm.png",
+      "backdropPath": "/7mmXWuBeNJiBO0NIOUWOuFve4Tb.jpg",
+      "description": "代表作《波西米亚狂想曲》",
+      "themeColor": "#56432F",
+      "sortOrder": 65,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 424694,
+          "title": "波西米亚狂想曲",
+          "originalTitle": "Bohemian Rhapsody",
+          "year": 2018,
+          "mediaType": "movie",
+          "posterPath": "/lHu1wtNaczFPGFDTrjCSzeLPTKN.jpg",
+          "backdropPath": "/7mmXWuBeNJiBO0NIOUWOuFve4Tb.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 44896,
+          "title": "兰戈",
+          "originalTitle": "Rango",
+          "year": 2011,
+          "mediaType": "movie",
+          "posterPath": "/A5MP1guV8pbruieG0tnpPIbaJtt.jpg",
+          "backdropPath": "/7dp5f7YPNBSuDJ1F2ae96eCzuSU.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 424694,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3528",
+      "name": "Thunder Road",
+      "originalName": "Thunder Road",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        3528
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/cCzCClIzIh81Fa79hpW5nXoUsHK.png",
+      "backdropPath": "/5IbxcBXZ5EhVAttfNDMPncikudr.jpg",
+      "description": "代表作《疾速追杀：芭蕾杀姬》",
+      "themeColor": "#492543",
+      "sortOrder": 66,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 541671,
+          "title": "疾速追杀：芭蕾杀姬",
+          "originalTitle": "Ballerina",
+          "year": 2025,
+          "mediaType": "movie",
+          "posterPath": "/mKp4euM5Cv3m2U1Vmby3OGwcD5y.jpg",
+          "backdropPath": "/5IbxcBXZ5EhVAttfNDMPncikudr.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 603692,
+          "title": "疾速追杀4",
+          "originalTitle": "John Wick: Chapter 4",
+          "year": 2023,
+          "mediaType": "movie",
+          "posterPath": "/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+          "backdropPath": "/7I6VUdPj6tQECNHdviJkUHD2u89.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 541671,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c497",
+      "name": "Revolution Studios",
+      "originalName": "Revolution Studios",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        497
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/dcDGGHcPFBZopi7EB68UQC0VW6v.png",
+      "backdropPath": "/qwK9soQmmJ7kRdjLZVXblw3g7AQ.jpg",
+      "description": "代表作《极限特工》",
+      "themeColor": "#223C60",
+      "sortOrder": 67,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 7451,
+          "title": "极限特工",
+          "originalTitle": "xXx",
+          "year": 2002,
+          "mediaType": "movie",
+          "posterPath": "/xeEw3eLeSFmJgXZzmF2Efww0q3s.jpg",
+          "backdropPath": "/qwK9soQmmJ7kRdjLZVXblw3g7AQ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 855,
+          "title": "黑鹰坠落",
+          "originalTitle": "Black Hawk Down",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "/imGygQbmuc7gC1JZiAVhJLsUWXq.jpg",
+          "backdropPath": "/7jaNOECZG8uS1tlq69HsY5xY8P9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 7451,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c130",
+      "name": "Jerry Bruckheimer Films",
+      "originalName": "Jerry Bruckheimer Films",
+      "aliases": [],
+      "categories": [
+        "影视"
+      ],
+      "companyIds": [
+        130
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/c9dVHPOL3cqCr2593Ahk0nEKTEM.png",
+      "backdropPath": "/jLRtQNOwA0ul2gnRoZ0QjNwMUN1.jpg",
+      "description": "代表作《绝密型战》",
+      "themeColor": "#235247",
+      "sortOrder": 68,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 799583,
+          "title": "绝密型战",
+          "originalTitle": "The Ministry of Ungentlemanly Warfare",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/8aF0iAKH9MJMYAZdi0Slg77RYa2.jpg",
+          "backdropPath": "/jLRtQNOwA0ul2gnRoZ0QjNwMUN1.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 855,
+          "title": "黑鹰坠落",
+          "originalTitle": "Black Hawk Down",
+          "year": 2001,
+          "mediaType": "movie",
+          "posterPath": "/imGygQbmuc7gC1JZiAVhJLsUWXq.jpg",
+          "backdropPath": "/7jaNOECZG8uS1tlq69HsY5xY8P9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 799583,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c6755",
+      "name": "Nippon Television Network Corporation",
+      "originalName": "Nippon Television Network Corporation",
+      "aliases": [],
+      "categories": [
+        "影视",
+        "日韩"
+      ],
+      "companyIds": [
+        6755
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/c0ENH8QeZLvCACpzCpwvYMy2SDr.png",
+      "backdropPath": "/an8OJ9L1TkNB5pLkzbyf0LNfoXz.jpg",
+      "description": "代表作《死亡笔记特别篇2》",
+      "themeColor": "#51416D",
+      "sortOrder": 69,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 68555,
+          "title": "死亡笔记特别篇2",
+          "originalTitle": "デスノート：リライト2 Lを継ぐ者",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/uyez2cXhVwgEAakW5bHSscoFlF5.jpg",
+          "backdropPath": "/an8OJ9L1TkNB5pLkzbyf0LNfoXz.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 68555,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c77884",
+      "name": "Marza Animation Planet",
+      "originalName": "Marza Animation Planet",
+      "aliases": [],
+      "categories": [
+        "动画",
+        "日韩"
+      ],
+      "companyIds": [
+        77884
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/dP2lxVNctD5Cried0IWVqgrO2o9.png",
+      "backdropPath": "/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg",
+      "description": "代表作《刺猬索尼克3》",
+      "themeColor": "#632E43",
+      "sortOrder": 70,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 939243,
+          "title": "刺猬索尼克3",
+          "originalTitle": "Sonic the Hedgehog 3",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
+          "backdropPath": "/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 939243,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c113750",
+      "name": "SEGA",
+      "originalName": "SEGA",
+      "aliases": [],
+      "categories": [
+        "动画",
+        "日韩"
+      ],
+      "companyIds": [
+        113750
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/A3QVZ9Ah0yI2d2GiXUFpdlbTgyr.png",
+      "backdropPath": "/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg",
+      "description": "代表作《刺猬索尼克3》",
+      "themeColor": "#244451",
+      "sortOrder": 71,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 939243,
+          "title": "刺猬索尼克3",
+          "originalTitle": "Sonic the Hedgehog 3",
+          "year": 2024,
+          "mediaType": "movie",
+          "posterPath": "/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
+          "backdropPath": "/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        }
+      ],
+      "featuredMediaId": 939243,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c2521",
+      "name": "嘉禾电影",
+      "originalName": "Golden Harvest Company",
+      "aliases": [
+        "紅番區"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        2521
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/e9lXexogBN1nOXA8axzASggea8B.png",
+      "backdropPath": "/upETXObL782G3OyjBcOw83oizHT.jpg",
+      "themeColor": "#235350",
+      "sortOrder": 172,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 33542,
+          "title": "红番区",
+          "originalTitle": "紅番區",
+          "year": 1995,
+          "mediaType": "movie",
+          "posterPath": "/mAxAlHJ4YsRGdTKF06a3Dqx4K1W.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/upETXObL782G3OyjBcOw83oizHT.jpg"
+        },
+        {
+          "tmdbId": 1497,
+          "title": "忍者神龟2",
+          "originalTitle": "Teenage Mutant Ninja Turtles II: The Secret of the Ooze",
+          "year": 1991,
+          "mediaType": "movie",
+          "posterPath": "/Hyvvz9Z3le1is8a0EeFJQm0aSC.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/8VGaEXbTOGeWGW7IvzOf1j2rjet.jpg"
+        },
+        {
+          "tmdbId": 10622,
+          "title": "一个好人",
+          "originalTitle": "一個好人",
+          "year": 1997,
+          "mediaType": "movie",
+          "posterPath": "/q8MFxAhCdAEqfYEmmKfGKgOsVze.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/ntcAJpibO5hkp74BKBlzzh5MGjY.jpg"
+        },
+        {
+          "tmdbId": 27380,
+          "title": "未来先锋",
+          "originalTitle": "Megaforce",
+          "year": 1982,
+          "mediaType": "movie",
+          "posterPath": "/hX5p2thHjpARwAs6MvBlrrvwutL.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/b3Yne4Ir8WSx4yQUgs2WU6NZ8j9.jpg"
+        }
+      ],
+      "description": "代表作《红番区》",
+      "featuredMediaId": 33542,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c5552",
+      "name": "寰亚电影",
+      "originalName": "Media Asia Films",
+      "aliases": [
+        "寰亞"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        5552
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/kZB9yp7OoveJ8wdynDcZEDtTbB2.png",
+      "backdropPath": "/znDXTRP0RL3G3Get8gyWvRqqgHi.jpg",
+      "themeColor": "#6A3746",
+      "sortOrder": 173,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 1422,
+          "title": "无间道风云",
+          "originalTitle": "The Departed",
+          "year": 2006,
+          "mediaType": "movie",
+          "posterPath": "/rF7oZ54CFBMDHTBQPm0ptIPk1hP.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/6WRrGYalXXveItfpnipYdayFkQB.jpg"
+        },
+        {
+          "tmdbId": 13807,
+          "title": "放·逐",
+          "originalTitle": "放‧逐",
+          "year": 2006,
+          "mediaType": "movie",
+          "posterPath": "/mRDznoR6prQZXeWOsNBe72qMsXB.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/znDXTRP0RL3G3Get8gyWvRqqgHi.jpg"
+        },
+        {
+          "tmdbId": 253450,
+          "title": "刺客聂隐娘",
+          "originalTitle": "刺客聶隱娘",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/7cFx665GKJ9YZGgKW2UVXcsLw37.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/18J7JnWOb9UqfQZHrTCLPz4CeyO.jpg"
+        },
+        {
+          "tmdbId": 14392,
+          "title": "投名状",
+          "originalTitle": "投名狀",
+          "year": 2007,
+          "mediaType": "movie",
+          "posterPath": "/jqZrHEsaoKdnwPJHwVmQrnehVUA.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/cUtujOgc5QxC3jHcM7uU3F1Oji2.jpg"
+        },
+        {
+          "tmdbId": 44092,
+          "title": "剑雨",
+          "originalTitle": "剑雨",
+          "year": 2010,
+          "mediaType": "movie",
+          "posterPath": "/fNSFl35PqSqc3vpkl0txC3eZLm0.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/dJXQ840kmEGefoJ0EQGlpZfsoic.jpg"
+        },
+        {
+          "tmdbId": 21345,
+          "title": "南京！南京！",
+          "originalTitle": "南京!南京!",
+          "year": 2009,
+          "mediaType": "movie",
+          "posterPath": "/nYz8Cqd5NcBWp5Nl1vTkx0LXMOC.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/bUxiZrkdLbDAV89ICbKNsuvnfu4.jpg"
+        }
+      ],
+      "description": "代表作《放·逐》",
+      "featuredMediaId": 13807,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c26492",
+      "name": "泽东电影",
+      "originalName": "Jet Tone Films",
+      "aliases": [
+        "澤東"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        26492
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/eZO9KdFdxJEyPoKU5iO0PIPUwtd.png",
+      "backdropPath": "/hhT61DEebn8IicJbImFXw29GvRl.jpg",
+      "themeColor": "#6A3746",
+      "sortOrder": 174,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 44865,
+          "title": "一代宗师",
+          "originalTitle": "一代宗師",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "/pdj2KHRL8xG5NuKx5V5MH2qLrXZ.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/hhT61DEebn8IicJbImFXw29GvRl.jpg"
+        },
+        {
+          "tmdbId": 844,
+          "title": "2046",
+          "originalTitle": "2046",
+          "year": 2004,
+          "mediaType": "movie",
+          "posterPath": "/jKD7aeiMLrgj8njSE5hpdDM0y3I.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/8ASGDbVRdK0UX71fV7oknkquS7k.jpg"
+        }
+      ],
+      "description": "代表作《一代宗师》",
+      "featuredMediaId": 44865,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c122289",
+      "name": "英皇电影",
+      "originalName": "Emperor Motion Pictures",
+      "aliases": [
+        "英皇電影"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        122289
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/4l16C8j9h4frZO5iPD71lpLqTH3.png",
+      "backdropPath": "/tm4ld48rqEoV5tn0PDfvu3Q4Kna.jpg",
+      "themeColor": "#40365D",
+      "sortOrder": 175,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 38575,
+          "title": "功夫梦",
+          "originalTitle": "The Karate Kid",
+          "year": 2010,
+          "mediaType": "movie",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "posterPath": "/gTM3388yO0jLoxZvRN8cLXSLsqS.jpg",
+          "backdropPath": "/tm4ld48rqEoV5tn0PDfvu3Q4Kna.jpg"
+        }
+      ],
+      "description": "代表作《功夫梦》",
+      "featuredMediaId": 38575,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c5686",
+      "name": "银都机构",
+      "originalName": "Sil-Metropole Organisation",
+      "aliases": [
+        "銀都"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        5686
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/o4aETXAP9HxOSRbGDWgBfkSzSJw.png",
+      "backdropPath": "/LL8GyzFYcFDPRd562N9J3faZQE.jpg",
+      "themeColor": "#40365D",
+      "sortOrder": 176,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 253450,
+          "title": "刺客聂隐娘",
+          "originalTitle": "刺客聶隱娘",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/7cFx665GKJ9YZGgKW2UVXcsLw37.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/18J7JnWOb9UqfQZHrTCLPz4CeyO.jpg"
+        },
+        {
+          "tmdbId": 244114,
+          "title": "风暴",
+          "originalTitle": "風暴",
+          "year": 2013,
+          "mediaType": "movie",
+          "posterPath": "/tr7pYZ6f0KUS8l1BaFQU4kx6hi5.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/LL8GyzFYcFDPRd562N9J3faZQE.jpg"
+        }
+      ],
+      "description": "代表作《风暴》",
+      "featuredMediaId": 244114,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c3618",
+      "name": "电影工作室",
+      "originalName": "Film Workshop",
+      "aliases": [
+        "徐克"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        3618
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/zq4GfxUi32qFhQG9hzWpbtbfjdA.png",
+      "backdropPath": "/83LZPdxD5wdY2nKp2ZnZ35sqnAS.jpg",
+      "themeColor": "#40365D",
+      "sortOrder": 177,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 37498,
+          "title": "K.O.雷霆一击",
+          "originalTitle": "Knock Off",
+          "year": 1998,
+          "mediaType": "movie",
+          "posterPath": "/hK7hKDA51FCbtFCuXZNiQ6gPq3S.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/cQrq7h8Giz6pDg1jH6kCAjLqI7m.jpg"
+        },
+        {
+          "tmdbId": 358451,
+          "title": "三城记",
+          "originalTitle": "三城记",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/fRnFmQ8kkTLptnm8cDUXQ1ZYP9o.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/83LZPdxD5wdY2nKp2ZnZ35sqnAS.jpg"
+        }
+      ],
+      "description": "代表作《三城记》",
+      "featuredMediaId": 358451,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c5798",
+      "name": "邵氏兄弟",
+      "originalName": "Shaw Brothers",
+      "aliases": [
+        "邵氏"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "香港"
+      ],
+      "companyIds": [
+        5798
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/tmuI9BGXgpWLmokhlxpnG3IGNQB.png",
+      "backdropPath": "/Hn10dZqkUfr18pQZYMKzCFPPCP.jpg",
+      "themeColor": "#78472F",
+      "sortOrder": 178,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 11841,
+          "title": "少林三十六房",
+          "originalTitle": "少林三十六房",
+          "year": 1978,
+          "mediaType": "movie",
+          "posterPath": "/uRyyDHBbHuc9Q4eC6RqF6YStV8x.jpg",
+          "backdropPath": "/Hn10dZqkUfr18pQZYMKzCFPPCP.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 28039,
+          "title": "新独臂刀",
+          "originalTitle": "新独臂刀",
+          "year": 1971,
+          "mediaType": "movie",
+          "posterPath": "/slb9kKfwJORLmTv41GS8VIDYuQV.jpg",
+          "backdropPath": "/clO5OH1RK9gyFasMTqkVN1RRLA9.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 37032,
+          "title": "南北少林",
+          "originalTitle": "南北少林",
+          "year": 1986,
+          "mediaType": "movie",
+          "posterPath": "/vLU4xLl19BNxMtmAOJDnjtVUvyQ.jpg",
+          "backdropPath": "/mcYYFEONBY5XzTDoT7d4xrhkTwt.jpg",
+          "source": "TMDB",
+          "relationshipType": "production"
+        },
+        {
+          "tmdbId": 78,
+          "title": "银翼杀手",
+          "originalTitle": "Blade Runner",
+          "year": 1982,
+          "mediaType": "movie",
+          "posterPath": "/bLxQbj7fpVoVLX01qrYXpAD4jNP.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/2spEHYDcyE9r9mS7AFEscfKVDzO.jpg"
+        }
+      ],
+      "description": "代表作《少林三十六房》",
+      "featuredMediaId": 11841,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "c25345",
+      "name": "台湾中影",
+      "originalName": "Central Motion Pictures",
+      "aliases": [
+        "中央電影公司"
+      ],
+      "categories": [
+        "影视",
+        "华语",
+        "台湾"
+      ],
+      "companyIds": [
+        25345
+      ],
+      "networkIds": [],
+      "providerIds": [],
+      "logoPath": "/pFRF57Hp5x8EKIqmWHv1t34dWVR.png",
+      "backdropPath": "/18J7JnWOb9UqfQZHrTCLPz4CeyO.jpg",
+      "themeColor": "#235350",
+      "sortOrder": 179,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 253450,
+          "title": "刺客聂隐娘",
+          "originalTitle": "刺客聶隱娘",
+          "year": 2015,
+          "mediaType": "movie",
+          "posterPath": "/7cFx665GKJ9YZGgKW2UVXcsLw37.jpg",
+          "source": "TMDB",
+          "relationshipType": "production",
+          "backdropPath": "/18J7JnWOb9UqfQZHrTCLPz4CeyO.jpg"
+        }
+      ],
+      "description": "代表作《刺客聂隐娘》",
+      "featuredMediaId": 253450,
+      "featuredMediaType": "movie"
+    },
+    {
+      "id": "n48",
+      "name": "TVB",
+      "originalName": "TVB Jade",
+      "aliases": [
+        "无线电视",
+        "翡翠台",
+        "無綫電視",
+        "TVB Jade"
+      ],
+      "categories": [
+        "香港",
+        "华语",
+        "影视"
+      ],
+      "companyIds": [],
+      "networkIds": [
+        48
+      ],
+      "providerIds": [],
+      "logoPath": "/v78f4q6DYdRB8dLj4rQBpqQG8pW.png",
+      "backdropPath": "/gin3d8QnZJ7qDQEdouEgxC1FYLH.jpg",
+      "themeColor": "#205673",
+      "sortOrder": 180,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 5640,
+          "title": "溏心风暴",
+          "originalTitle": "溏心风暴",
+          "year": 2007,
+          "mediaType": "tv",
+          "posterPath": "/kSJC9C3YaNPBdF48iqzldbkZMyc.jpg",
+          "backdropPath": "/gin3d8QnZJ7qDQEdouEgxC1FYLH.jpg",
+          "source": "TMDB",
+          "relationshipType": "broadcast"
+        }
+      ],
+      "description": "翡翠台 · 《溏心风暴》",
+      "featuredMediaId": 5640,
+      "featuredMediaType": "tv"
+    },
+    {
+      "id": "n461",
+      "name": "ATV",
+      "originalName": "Asia Television",
+      "aliases": [
+        "亚视",
+        "亚洲电视",
+        "亞洲電視",
+        "亞視"
+      ],
+      "categories": [
+        "香港",
+        "华语",
+        "影视"
+      ],
+      "companyIds": [],
+      "networkIds": [
+        461
+      ],
+      "providerIds": [],
+      "logoPath": "/94NJxCdLsn1tMd4EHiJPv2iUODt.png",
+      "backdropPath": "/hmNnPkaAfWWcHMUnQVzYsswZysI.jpg",
+      "themeColor": "#7D3344",
+      "sortOrder": 181,
+      "enabled": true,
+      "works": [
+        {
+          "tmdbId": 19389,
+          "title": "我和僵尸有个约会",
+          "originalTitle": "我和僵尸有个约会",
+          "year": 1998,
+          "mediaType": "tv",
+          "posterPath": "/pPncoNdyEFrAvs0F80BJzehGRfn.jpg",
+          "backdropPath": "/hmNnPkaAfWWcHMUnQVzYsswZysI.jpg",
+          "source": "TMDB",
+          "relationshipType": "broadcast"
+        }
+      ],
+      "description": "亚洲电视 · 《我和僵尸有个约会》",
+      "featuredMediaId": 19389,
+      "featuredMediaType": "tv"
+    }
+  ]
+}

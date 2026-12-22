@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(cattv_dovi LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(dolby_vision STATIC IMPORTED)
+set_target_properties(dolby_vision PROPERTIES IMPORTED_LOCATION "${DOVI_LIBRARY}")
+add_library(cattv_dovi SHARED cattv-dovi.cpp)
+target_link_libraries(cattv_dovi dolby_vision log dl m)
+target_link_options(cattv_dovi PRIVATE "-Wl,-z,max-page-size=16384")
