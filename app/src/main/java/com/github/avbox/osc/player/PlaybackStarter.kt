@@ -178,7 +178,7 @@ class PlaybackStarter(private val host: Host) {
             } else if (kernelPresent) {
                 host.view()?.releasePlayer()
             }
-            ImgUtil.clearMemoryCache()
+            ImgUtil.trimForPlayback()
         }
         host.setSubtitleCacheKey(
             vod.sourceKey + "-" + vod.id + "-" + vod.playFlag + "-"
@@ -236,7 +236,8 @@ class PlaybackStarter(private val host: Host) {
         if (host.attemptState().canUsePreload(progressKey) && host.preloadConsumeResult(progressKey)) return
         val svm = host.sourceViewModel()
         if (svm != null) {
-            svm.getPlay(host.sourceKey(), vod.playFlag, host.progressKey(), vs.url, host.subtitleCacheKey())
+            svm.getPlay(host.sourceKey(), vod.playFlag, host.progressKey(), vs.url, host.subtitleCacheKey(),
+                coldStart = !prepareOnly && !kernelPresent && !reset)
         }
     }
 

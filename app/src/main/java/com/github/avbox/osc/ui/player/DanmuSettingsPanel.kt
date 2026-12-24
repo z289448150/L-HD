@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.avbox.osc.R
 import com.github.avbox.osc.player.DANMU_OFFSET_LIMIT
+import com.github.avbox.osc.player.state.DanmuMatchStatus
 import com.github.avbox.osc.player.state.DanmuSettingSheetState
 import com.github.avbox.osc.util.DanmuColor
 import com.github.avbox.osc.util.DanmuStyle
@@ -38,7 +39,8 @@ private val speedFactors = listOf(2.4f, 1.8f, 1.5f, 1f)
 fun DanmuSettingSheet(sheet: DanmuSettingSheetState, onSubtitle: (() -> Unit)? = null, onDismiss: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var matching by remember(sheet) { mutableStateOf(false) }
-    var noMatch by remember(sheet) { mutableStateOf(false) }
+    var noMatch by remember(sheet, sheet.loadedCount()) { mutableStateOf(false) }
+    val status = sheet.matchStatus()
     val rematch = {
         if (!matching) {
             matching = true
@@ -68,7 +70,7 @@ fun DanmuSettingSheet(sheet: DanmuSettingSheetState, onSubtitle: (() -> Unit)? =
                 TextButton(onClick = dismiss) { Text(stringResource(R.string.common_done)) }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(R.string.dm_display, R.string.dm_style, R.string.dm_sources).forEachIndexed { index, label ->
+                listOf(R.string.dm_display, R.string.dm_style, R.string.dm_fx_tab, R.string.dm_sources).forEachIndexed { index, label ->
                     DanmuButton(
                         stringResource(label), { tab = index },
                         Modifier.weight(1f).semantics { selected = tab == index }, selected = tab == index, tab = true,
@@ -85,7 +87,9 @@ fun DanmuSettingSheet(sheet: DanmuSettingSheetState, onSubtitle: (() -> Unit)? =
                         DisplayControls(sheet)
                         HorizontalDivider()
                     }
-                    if (tab == 1) {
+                    if (tab == 2) {
+                        DanmuEffectControls(sheet.config().style, sheet.onStyleChanged)
+                    } else if (tab == 1) {
                         StyleControls(sheet.config().style, sheet.onStyleChanged)
                         if (onSubtitle != null) {
                             DanmuButton(stringResource(R.string.player_menu_subtitle), {
@@ -100,10 +104,11 @@ fun DanmuSettingSheet(sheet: DanmuSettingSheetState, onSubtitle: (() -> Unit)? =
                             DanmuButton(stringResource(if (matching) R.string.dm_busy else R.string.dm_rematch),
                                 rematch, Modifier.weight(1f))
                         }
-                        if (noMatch) Text(
-                            stringResource(R.string.toast_danmu_not_found),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        if (noMatch && status != DanmuMatchStatus.SEARCHING && (tab != 0 || sheet.loadedCount() > 0)) {
+                            val failure = if (status == DanmuMatchStatus.UNAVAILABLE) R.string.dm_online_unavailable
+                                else R.string.toast_danmu_not_found
+                            Text(stringResource(failure), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         if (tab == 0) TimingControls(sheet) else DanmuSources(sheet)
                     }
                 }
@@ -120,14 +125,21 @@ private fun DisplayControls(sheet: DanmuSettingSheetState) {
     val update = sheet.onStyleChanged
     val closed = sheet.isTemporarilyClosed()
     val source = if (count > 0) sheet.sourceLabel() else null
+    val status = sheet.matchStatus()
     val summary = when {
         closed -> stringResource(R.string.dm_show_now)
         source != null -> stringResource(R.string.dm_source_count, stringResource(source), count)
         count > 0 -> stringResource(R.string.danmu_loaded_total, count)
+        !config.open -> null
+        status == DanmuMatchStatus.SEARCHING -> stringResource(R.string.dm_busy)
+        status == DanmuMatchStatus.UNAVAILABLE -> stringResource(R.string.dm_online_unavailable)
         else -> stringResource(R.string.dm_empty)
     }
     DanmuRow(stringResource(R.string.danmu_display_enabled), summary) {
         Switch(checked = config.open && !closed, onCheckedChange = sheet.onVisibilityChanged)
+    }
+    if (config.open && !closed && count == 0 && status != DanmuMatchStatus.SEARCHING) {
+        LocalDanmuDownload(sheet.onLocalInstalled)
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         TypeToggle(R.string.dm_scrolling, style.scrolling) { update(style.copy(scrolling = !style.scrolling)) }
@@ -223,7 +235,7 @@ private fun StylePreview(style: DanmuStyle) {
 }
 
 @Composable
-private fun DanmuSlider(
+internal fun DanmuSlider(
     label: Int, value: Int, range: IntRange, step: Int = 1, unit: String = "", change: (Int) -> Unit,
 ) {
     val title = stringResource(label)

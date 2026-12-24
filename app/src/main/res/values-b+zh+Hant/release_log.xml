@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="release_log_versions">L-HD 本次更新</string>
+    <string name="release_log_title">更新日誌</string>
+    <string name="release_log_new">新增</string>
+    <string name="release_log_improved">最佳化</string>
+    <string name="release_log_fixed">修正</string>
+    <string name="release_log_node">本版內建 Node.js 24.22.1。使用本機彈幕比對或需要它的貓源時，無須再另外下載執行元件。</string>
+    <string-array name="release_log_features">
+        <item>首次開啟新版時顯示更新日誌，關閉後不再重複。開啟自動檢查後，背景發現的新版也會在下次啟動時提醒。</item>
+        <item>彈幕新增 5 類共 23 種特效，包括星光喵喵、水滴入場、錦鯉逐浪和煙花綻放。</item>
+        <item>在「彈幕設定 → 特效」中可預覽、隨機混合，調整出現機率和強度。特效預設關閉。</item>
+    </string-array>
+    <string-array name="release_log_improvements">
+        <item>播放頁電量和迷你進度條預設關閉，保留已儲存的開關選擇。</item>
+        <item>部分站點首次取得播放網址超過 5 秒時，同一集自動重試一次，優先採用最先傳回的有效網址。</item>
+    </string-array>
+    <string-array name="release_log_fixes">
+        <item>修正海報數量較多時，首屏下方幾排海報和片名缺少入場動畫的問題。</item>
+        <item>修正 Media3 網速顯示，只統計目前播放來源最近一秒的網路傳輸，排除本機檔案和快取讀取。</item>
+    </string-array>
+</resources>

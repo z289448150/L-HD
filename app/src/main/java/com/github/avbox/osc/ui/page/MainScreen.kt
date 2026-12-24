@@ -96,11 +96,11 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import kotlinx.coroutines.launch
 
-private enum class AppTab(@StringRes val labelRes: Int, @DrawableRes val icon: Int) {
-    HOME(R.string.tab_home, R.drawable.ic_tab_home),
-    BRANDS(R.string.tab_brands, R.drawable.ic_tab_brands),
-    RECORDS(R.string.tab_records, R.drawable.ic_tab_records),
-    SETTINGS(R.string.tab_mine, R.drawable.ic_tab_mine),
+internal enum class AppTab(@StringRes val labelRes: Int, @DrawableRes val icon: Int) {
+    HOME(R.string.tab_home, R.drawable.ic_dock_home),
+    BRANDS(R.string.tab_brands, R.drawable.ic_dock_brands),
+    RECORDS(R.string.tab_records, R.drawable.ic_dock_records),
+    SETTINGS(R.string.tab_mine, R.drawable.ic_dock_mine),
 }
 
 @Composable
@@ -185,10 +185,6 @@ private fun MainContent() {
     val navAnimationEnabled = !navConfig.navAnimationDisabled
     val navLiveHidden = navConfig.navLiveHidden
     val navBrandsHidden = navConfig.navBrandsHidden
-    val navTabs = remember(navBrandsHidden) {
-        if (navBrandsHidden) AppTab.entries.filter { it != AppTab.BRANDS } else AppTab.entries.toList()
-    }
-
     val selectTab: (Int) -> Unit = remember(scope, pagerState) {
         { index ->
             scope.launch {
@@ -266,21 +262,15 @@ private fun MainContent() {
 
         else -> PaddingValues(0.dp)
     }
-    val tabLabels = navTabs.map { stringResource(it.labelRes) }
-    val glassTabs = remember(navTabs, tabLabels) {
-        navTabs.mapIndexed { index, tab -> GlassTabItem(tab.icon, tabLabels[index]) }
+    val tabLabels = AppTab.entries.map { stringResource(it.labelRes) }
+    val pages = remember(navBrandsHidden) {
+        DockStyle.order.filter { it != 4 && !(navBrandsHidden && it == AppTab.BRANDS.ordinal) }
     }
-    val glassSelectedIndex: () -> Int = remember(pagerState, navTabs) {
-        {
-            val selectedTab = AppTab.entries.getOrNull(pagerState.targetPage)
-            navTabs.indexOf(selectedTab).coerceAtLeast(0)
-        }
-    }
-    val glassOnTabSelected: (Int) -> Unit = remember(navTabs, selectTab) {
-        { visibleIndex -> navTabs.getOrNull(visibleIndex)?.let { selectTab(it.ordinal) } }
+    val glassTabs = remember(tabLabels, pages) {
+        pages.map { index -> GlassTabItem(AppTab.entries[index].icon, tabLabels[index]) }
     }
     val liveActionLabel = stringResource(R.string.common_live)
-    val liveActionItem = remember(liveActionLabel) { GlassTabItem(R.drawable.ic_live_fab, liveActionLabel) }
+    val liveActionItem = remember(liveActionLabel) { GlassTabItem(R.drawable.ic_dock_live, liveActionLabel) }
     val openLive: () -> Unit = remember(context) {
         { context.startActivity(Intent(context, LivePlayActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
     }
@@ -409,8 +399,8 @@ private fun MainContent() {
                         modifier = if (centered) Modifier.weight(1f).wrapContentWidth().widthIn(max = (com.github.avbox.osc.ui.adaptive().width * .40f).coerceIn(360f, 560f).dp).fillMaxWidth() else Modifier.weight(1f),
                         backdrop = liquidBackdrop,
                         axis = navAxis,
-                        selectedTabIndex = glassSelectedIndex,
-                        onTabSelected = glassOnTabSelected,
+                        selectedTabIndex = { pages.indexOf(pagerState.targetPage).coerceAtLeast(0) },
+                        onTabSelected = { pages.getOrNull(it)?.let { slot -> selectTab(slot) } },
                         tabs = glassTabs,
                         config = liquidGlassConfig.copy(navbarEnabled = liquidGlassEnabled),
                         interactive = { true },
@@ -446,8 +436,9 @@ private fun MainContent() {
                         icon = { Icon(painterResource(R.drawable.ic_home_search), stringResource(R.string.common_search)) },
                     )
                     val activeTab = AppTab.entries.getOrNull(pagerState.currentPage)
-                    navTabs.forEachIndexed { index, tab ->
-                        if (!navLiveHidden && index == NavMetrics.actionSlotFor(navTabs.size)) {
+                    DockStyle.order.forEach { index ->
+                        if (index == 4) {
+                            if (navLiveHidden) return@forEach
                             NavigationRailItem(
                                 selected = false,
                                 onClick = openLive,
@@ -459,7 +450,10 @@ private fun MainContent() {
                                 },
                                 label = { Text(liveActionItem.label) },
                             )
+                            return@forEach
                         }
+                        if (navBrandsHidden && index == AppTab.BRANDS.ordinal) return@forEach
+                        val tab = AppTab.entries[index]
                         NavigationRailItem(
                             selected = activeTab == tab,
                             onClick = { selectTab(tab.ordinal) },
@@ -489,9 +483,6 @@ internal fun HomeSurfaceNavigationBar(
     modifier: Modifier = Modifier,
     navBrandsHidden: Boolean = false,
 ) {
-    val tabs = remember(navBrandsHidden) {
-        if (navBrandsHidden) AppTab.entries.filter { it != AppTab.BRANDS } else AppTab.entries.toList()
-    }
     val container = MaterialTheme.colorScheme.surfaceContainerHigh
     // Reserve the search target first, even when five tabs and large labels share a small phone.
     Row(
@@ -507,20 +498,26 @@ internal fun HomeSurfaceNavigationBar(
             containerColor = container,
             windowInsets = WindowInsets(0, 0, 0, 0),
         ) {
-            tabs.forEachIndexed { index, tab ->
-                if (!navLiveHidden && index == NavMetrics.actionSlotFor(tabs.size)) {
+            DockStyle.order.forEach { index ->
+                if (index == 4) {
+                    if (navLiveHidden) return@forEach
                     ShortNavigationBarItem(
                         selected = false,
                         onClick = openLive,
                         icon = {
                             Icon(
-                                painterResource(R.drawable.ic_live_fab),
+                                painterResource(R.drawable.ic_dock_live),
+                                tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
+                                modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
                                 contentDescription = stringResource(R.string.common_live),
                             )
                         },
                         label = null,
                     )
+                    return@forEach
                 }
+                if (navBrandsHidden && index == AppTab.BRANDS.ordinal) return@forEach
+                val tab = AppTab.entries[index]
                 val selected = selectedPage == tab.ordinal
                 ShortNavigationBarItem(
                     selected = selected,
@@ -528,11 +525,13 @@ internal fun HomeSurfaceNavigationBar(
                     icon = {
                         Icon(
                             painterResource(tab.icon),
+                            tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
+                            modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
                             contentDescription = stringResource(tab.labelRes),
                         )
                     },
                     label = if (selected) {
-                        { Text(stringResource(tab.labelRes), maxLines = 1) }
+                        { DockText(stringResource(tab.labelRes)) }
                     } else {
                         null
                     },

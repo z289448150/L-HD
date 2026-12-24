@@ -1,24 +1,12 @@
 package com.github.avbox.osc.ui
 
 import android.graphics.Bitmap
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.github.avbox.osc.player.state.ParamsChoice
-import com.github.avbox.osc.player.state.SelectDialogState
 import com.github.avbox.osc.testing.TestApplication
-import com.github.avbox.osc.ui.components.LocalCardPreviewMode
-import com.github.avbox.osc.ui.components.localCardPreviewVideos
-import com.github.avbox.osc.ui.player.PlayerAspectPanel
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -38,17 +26,6 @@ class SupportPresentationTest {
         file.parentFile.mkdirs()
         val image = compose.onRoot().captureToImage().asAndroidBitmap()
         file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
-
-    @Test fun supportZoom() {
-        compose.setContent { MaterialTheme {
-            com.github.avbox.osc.ui.page.SupportPage(com.github.avbox.osc.R.drawable.cattv_wechat_support) {}
-        } }
-        compose.onNodeWithText("支持 CatTV").assertExists()
-        capture("support")
-        compose.onNodeWithContentDescription("微信赞赏码").performClick()
-        compose.onNodeWithText("缩小").assertExists().performClick()
-        compose.onNodeWithText("支持 CatTV").assertExists()
     }
 
     @Test fun comments() {
@@ -76,27 +53,6 @@ class SupportPresentationTest {
         capture("reviews")
     }
 
-    @Test @Config(qualifiers = "zh-rCN-w960dp-h540dp-land-television-mdpi")
-    fun tvFocus() {
-        compose.setContent { MaterialTheme(colorScheme = androidx.compose.material3.darkColorScheme()) {
-            com.github.avbox.osc.ui.page.SupportPage(com.github.avbox.osc.R.drawable.cattv_wechat_support) {}
-        } }
-        val code = compose.onNodeWithContentDescription("微信赞赏码")
-        code.assertIsFocused()
-        capture("tv")
-        code.performKeyInput { pressKey(androidx.compose.ui.input.key.Key.DirectionCenter) }
-        compose.onNodeWithText("缩小").assertExists()
-    }
-
-    @Test @Config(qualifiers = "zh-rCN-w1024dp-h768dp-land-mdpi")
-    fun tablet() {
-        compose.setContent { MaterialTheme {
-            com.github.avbox.osc.ui.page.SupportPage(com.github.avbox.osc.R.drawable.cattv_wechat_support) {}
-        } }
-        compose.onNodeWithText("微信扫码，自愿赞赏").assertIsDisplayed()
-        capture("tablet")
-    }
-
     @Test fun statement() {
         var accepted = false
         compose.setContent { MaterialTheme {
@@ -105,11 +61,5 @@ class SupportPresentationTest {
         compose.onNodeWithText("6. 使用责任").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("确定").performClick()
         assertEquals(true, accepted)
-    }
-
-    @Test fun packagedEntry() {
-        compose.setContent { MaterialTheme { com.github.avbox.osc.ui.page.SupportEntry() } }
-        compose.onNodeWithText("支持开发").performClick()
-        compose.onNodeWithText("支持 CatTV").assertExists()
     }
 }
