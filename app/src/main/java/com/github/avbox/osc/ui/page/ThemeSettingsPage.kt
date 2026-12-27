@@ -272,7 +272,12 @@ fun ThemeSettingsScreen(onNavigateBack: () -> Unit) {
                 val controls = com.github.avbox.osc.ui.theme.ControlSizeState
                 GlassSliderRow(stringResource(R.string.discovery_spacing), controls.iconGap.toFloat(), 4f..24f,
                     { controls.updateGap(it.roundToInt()) }, {}, "${controls.iconGap} dp", steps = 19)
-                val labels = listOf(R.string.control_size_top, R.string.control_size_clover, R.string.control_size_nav_height, R.string.control_size_nav_icon, R.string.control_size_search, R.string.control_size_search_icon)
+                val labels = listOf(R.string.control_size_top, R.string.control_size_clover, R.string.control_size_nav_height, R.string.control_size_nav_icon) +
+                    if (com.github.avbox.osc.ui.settings.UiSettingsState.config.navSearchStandalone) {
+                        listOf(R.string.control_size_search, R.string.control_size_search_icon)
+                    } else {
+                        emptyList()
+                    }
                 labels.forEachIndexed { index, label ->
                     val value = com.github.avbox.osc.ui.theme.ControlSizeState.values[index]
                     GlassSliderRow(stringResource(label), value.toFloat(), 60f..120f,

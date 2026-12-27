@@ -10,6 +10,7 @@ data class UiSettingsConfig(
     val navAnimationDisabled: Boolean,
     val navLiveHidden: Boolean,
     val navBrandsHidden: Boolean,
+    val navSearchStandalone: Boolean,
     val defaultLoadLive: Boolean,
     val collectColumns: Int,
     val hideStatusBar: Boolean,
@@ -31,6 +32,7 @@ object UiSettingsState {
         navAnimationDisabled = KV.get(KVKeys.NAV_ANIMATION_DISABLED, false),
         navLiveHidden = KV.get(KVKeys.NAV_LIVE_HIDDEN, false),
         navBrandsHidden = KV.get(KVKeys.NAV_BRANDS_HIDDEN, false),
+        navSearchStandalone = KV.get(KVKeys.NAV_SEARCH_STANDALONE, false),
         defaultLoadLive = KV.get(KVKeys.DEFAULT_LOAD_LIVE, false),
         collectColumns = KV.get(KVKeys.COLLECT_COLUMNS, 3),
         hideStatusBar = KV.get(KVKeys.HIDE_STATUS_BAR, false),
@@ -65,6 +67,13 @@ object UiSettingsState {
         set(value) {
             KV.put(KVKeys.NAV_BRANDS_HIDDEN, value)
             current = current.copy(navBrandsHidden = value)
+        }
+
+    var navSearchStandalone: Boolean
+        get() = current.navSearchStandalone
+        set(value) {
+            KV.put(KVKeys.NAV_SEARCH_STANDALONE, value)
+            current = current.copy(navSearchStandalone = value)
         }
 
     var defaultLoadLive: Boolean

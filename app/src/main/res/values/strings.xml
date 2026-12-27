@@ -507,6 +507,8 @@
     <string name="settings_nav_animation_disable">禁用导航动画</string>
     <string name="settings_nav_live_hidden">导航栏隐藏直播</string>
     <string name="settings_nav_brands_hidden">导航栏隐藏厂牌</string>
+    <string name="settings_nav_search_standalone">搜索按钮独立显示</string>
+    <string name="settings_nav_search_standalone_subtitle">开启后显示在右下角，关闭后并入导航栏</string>
     <string name="settings_auto_switch_line">自动换线</string>
     <string name="settings_m3u8_purify">M3U8 净化</string>
     <string name="settings_danmu_switch">弹幕开关</string>

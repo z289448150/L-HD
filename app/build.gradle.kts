@@ -49,8 +49,8 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         // Release workflow can override the packaged version.
-        versionCode = (project.findProperty("CATTV_VERSION_CODE") as String?)?.toIntOrNull() ?: 198
-        versionName = (project.findProperty("CATTV_VERSION_NAME") as String?) ?: "0.0.4"
+        versionCode = (project.findProperty("CATTV_VERSION_CODE") as String?)?.toIntOrNull() ?: 199
+        versionName = (project.findProperty("CATTV_VERSION_NAME") as String?) ?: "0.0.5"
         multiDexEnabled = true
         val defaultTmdbKey = providers.gradleProperty("CATTV_TMDB_DEFAULT_KEY")
             .orElse(providers.environmentVariable("CATTV_TMDB_DEFAULT_KEY"))

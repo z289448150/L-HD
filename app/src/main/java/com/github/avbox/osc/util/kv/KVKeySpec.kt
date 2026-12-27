@@ -144,6 +144,7 @@ class KVKeySpec : KVDecoder.TypeRegistry {
             register(KVKeys.NAV_ANIMATION_DISABLED, false)
             register(KVKeys.NAV_LIVE_HIDDEN, false)
             register(KVKeys.NAV_BRANDS_HIDDEN, false)
+            register(KVKeys.NAV_SEARCH_STANDALONE, false)
             register(KVKeys.MUSIC_AUTO_OPEN_PAGE, true)
             register(KVKeys.NATIVE_ASS, true)
             register(KVKeys.SMART_BUFFER, true)

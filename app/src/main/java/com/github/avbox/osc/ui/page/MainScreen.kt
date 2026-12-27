@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,7 +43,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -185,6 +185,7 @@ private fun MainContent() {
     val navAnimationEnabled = !navConfig.navAnimationDisabled
     val navLiveHidden = navConfig.navLiveHidden
     val navBrandsHidden = navConfig.navBrandsHidden
+    val navSearchStandalone = navConfig.navSearchStandalone
     val selectTab: (Int) -> Unit = remember(scope, pagerState) {
         { index ->
             scope.launch {
@@ -271,6 +272,8 @@ private fun MainContent() {
     }
     val liveActionLabel = stringResource(R.string.common_live)
     val liveActionItem = remember(liveActionLabel) { GlassTabItem(R.drawable.ic_dock_live, liveActionLabel) }
+    val searchLabel = stringResource(R.string.common_search)
+    val searchActionItem = remember(searchLabel) { GlassTabItem(R.drawable.ic_home_search, searchLabel) }
     val openLive: () -> Unit = remember(context) {
         { context.startActivity(Intent(context, LivePlayActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
     }
@@ -293,6 +296,7 @@ private fun MainContent() {
                             selectedPage = pagerState.targetPage,
                             navLiveHidden = navLiveHidden,
                             navBrandsHidden = navBrandsHidden,
+                            navSearchStandalone = navSearchStandalone,
                             selectTab = selectTab,
                             openLive = openLive,
                             openSearch = openSearch,
@@ -387,39 +391,63 @@ private fun MainContent() {
                             .padding(vertical = 16.dp)
                             .padding(start = NavMetrics.MARGIN_DP.dp)
                     },
+                    contentAlignment = Alignment.Center,
                 ) {
-                    androidx.compose.foundation.layout.Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-                    ) {
+                    val screenWidth = com.github.avbox.osc.ui.adaptive().width
+                    val centered = tablet && screenWidth >= 600
                     val searchSize = (NavMetrics.BAR_CROSS_DP * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * com.github.avbox.osc.ui.theme.ControlSizeState.scale(4)).dp.coerceAtLeast(48.dp)
-                    val centered = tablet && com.github.avbox.osc.ui.adaptive().width >= 600
-                    if (centered) androidx.compose.foundation.layout.Spacer(Modifier.size(searchSize))
-                    FloatingNavBar(
-                        modifier = if (centered) Modifier.weight(1f).wrapContentWidth().widthIn(max = (com.github.avbox.osc.ui.adaptive().width * .40f).coerceIn(360f, 560f).dp).fillMaxWidth() else Modifier.weight(1f),
-                        backdrop = liquidBackdrop,
-                        axis = navAxis,
-                        selectedTabIndex = { pages.indexOf(pagerState.targetPage).coerceAtLeast(0) },
-                        onTabSelected = { pages.getOrNull(it)?.let { slot -> selectTab(slot) } },
-                        tabs = glassTabs,
-                        config = liquidGlassConfig.copy(navbarEnabled = liquidGlassEnabled),
-                        interactive = { true },
-                        actionItem = if (navLiveHidden) null else liveActionItem,
-                        onActionClick = openLive,
-                    )
-                    if (navAxis == NavAxis.Horizontal) androidx.compose.runtime.CompositionLocalProvider(
-                        com.github.avbox.osc.ui.components.LocalTopBarGlassBackdrop provides
-                            (if (liquidGlassEnabled) liquidBackdrop else null)
-                    ) {
-                    HomeSearchButton(
-                        diameter = searchSize,
-                        iconScale = com.github.avbox.osc.ui.theme.ControlSizeState.scale(3) *
-                            com.github.avbox.osc.ui.theme.ControlSizeState.scale(5),
-                        onClick = openSearch,
-                    )
+                    val standaloneBarMax = if (centered) {
+                        (screenWidth * .40f).coerceIn(360f, 560f).dp
+                    } else {
+                        (screenWidth - 32f - 12f - searchSize.value).coerceAtLeast(240f).dp
                     }
+                    if (navSearchStandalone) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                        ) {
+                            FloatingNavBar(
+                                modifier = if (navAxis == NavAxis.Horizontal) Modifier.widthIn(max = standaloneBarMax).fillMaxWidth() else Modifier,
+                                backdrop = liquidBackdrop,
+                                axis = navAxis,
+                                selectedTabIndex = { pages.indexOf(pagerState.targetPage).coerceAtLeast(0) },
+                                onTabSelected = { pages.getOrNull(it)?.let { slot -> selectTab(slot) } },
+                                tabs = glassTabs,
+                                config = liquidGlassConfig.copy(navbarEnabled = liquidGlassEnabled),
+                                interactive = { true },
+                                actionItem = if (navLiveHidden) null else liveActionItem,
+                                onActionClick = openLive,
+                            )
+                            if (navAxis == NavAxis.Horizontal) androidx.compose.runtime.CompositionLocalProvider(
+                                com.github.avbox.osc.ui.components.LocalTopBarGlassBackdrop provides
+                                    (if (liquidGlassEnabled) liquidBackdrop else null)
+                            ) {
+                                HomeSearchButton(
+                                    diameter = searchSize,
+                                    iconScale = com.github.avbox.osc.ui.theme.ControlSizeState.scale(3) * com.github.avbox.osc.ui.theme.ControlSizeState.scale(5),
+                                    onClick = openSearch,
+                                )
+                            }
+                        }
+                    } else {
+                        FloatingNavBar(
+                            modifier = if (navAxis == NavAxis.Horizontal) {
+                                if (centered) Modifier.widthIn(max = standaloneBarMax).fillMaxWidth()
+                                else Modifier.fillMaxWidth()
+                            } else Modifier,
+                            backdrop = liquidBackdrop,
+                            axis = navAxis,
+                            selectedTabIndex = { pages.indexOf(pagerState.targetPage).coerceAtLeast(0) },
+                            onTabSelected = { pages.getOrNull(it)?.let { slot -> selectTab(slot) } },
+                            tabs = glassTabs,
+                            config = liquidGlassConfig.copy(navbarEnabled = liquidGlassEnabled),
+                            interactive = { true },
+                            actionItem = if (navLiveHidden) null else liveActionItem,
+                            onActionClick = openLive,
+                            searchItem = searchActionItem,
+                            onSearchClick = openSearch,
+                        )
                     }
-
                 }
             }
             if (surfaceNavVisible && railMode) {
@@ -430,11 +458,6 @@ private fun MainContent() {
                         .windowInsetsPadding(WindowInsets.systemBars),
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 ) {
-                    NavigationRailItem(
-                        selected = false,
-                        onClick = openSearch,
-                        icon = { Icon(painterResource(R.drawable.ic_home_search), stringResource(R.string.common_search)) },
-                    )
                     val activeTab = AppTab.entries.getOrNull(pagerState.currentPage)
                     DockStyle.order.forEach { index ->
                         if (index == 4) {
@@ -466,6 +489,17 @@ private fun MainContent() {
                             label = { Text(stringResource(tab.labelRes)) },
                         )
                     }
+                    NavigationRailItem(
+                        selected = false,
+                        onClick = openSearch,
+                        icon = {
+                            Icon(
+                                painterResource(searchActionItem.iconRes),
+                                contentDescription = stringResource(R.string.common_search),
+                            )
+                        },
+                        label = { Text(searchActionItem.label) },
+                    )
                 }
             }
             SheetHost(sheetHost)
@@ -482,62 +516,82 @@ internal fun HomeSurfaceNavigationBar(
     openSearch: () -> Unit,
     modifier: Modifier = Modifier,
     navBrandsHidden: Boolean = false,
+    navSearchStandalone: Boolean = false,
 ) {
     val container = MaterialTheme.colorScheme.surfaceContainerHigh
-    // Reserve the search target first, even when five tabs and large labels share a small phone.
     Row(
-        modifier = modifier.fillMaxWidth().background(container)
+        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).background(container)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-            .padding(end = 8.dp),
+            .padding(end = if (navSearchStandalone) 8.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Give the bar a maximum width without forwarding the entire slot as
-        // the minimum width of every item in its equal-width measure policy.
-        ShortNavigationBar(
-            modifier = Modifier.weight(1f).wrapContentWidth(),
-            containerColor = container,
-            windowInsets = WindowInsets(0, 0, 0, 0),
+        Row(
+            modifier = Modifier.weight(1f).heightIn(min = 64.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             DockStyle.order.forEach { index ->
                 if (index == 4) {
                     if (navLiveHidden) return@forEach
-                    ShortNavigationBarItem(
-                        selected = false,
-                        onClick = openLive,
-                        icon = {
-                            Icon(
-                                painterResource(R.drawable.ic_dock_live),
-                                tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
-                                modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
-                                contentDescription = stringResource(R.string.common_live),
-                            )
-                        },
-                        label = null,
-                    )
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        ShortNavigationBarItem(
+                            selected = false,
+                            onClick = openLive,
+                            icon = {
+                                Icon(
+                                    painterResource(R.drawable.ic_dock_live),
+                                    tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
+                                    modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
+                                    contentDescription = stringResource(R.string.common_live),
+                                )
+                            },
+                            label = { DockText(stringResource(R.string.common_live)) },
+                        )
+                    }
                     return@forEach
                 }
                 if (navBrandsHidden && index == AppTab.BRANDS.ordinal) return@forEach
                 val tab = AppTab.entries[index]
                 val selected = selectedPage == tab.ordinal
-                ShortNavigationBarItem(
-                    selected = selected,
-                    onClick = { selectTab(tab.ordinal) },
-                    icon = {
-                        Icon(
-                            painterResource(tab.icon),
-                            tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
-                            modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
-                            contentDescription = stringResource(tab.labelRes),
-                        )
-                    },
-                    label = if (selected) {
-                        { DockText(stringResource(tab.labelRes)) }
-                    } else {
-                        null
-                    },
-                )
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    ShortNavigationBarItem(
+                        selected = selected,
+                        onClick = { selectTab(tab.ordinal) },
+                        icon = {
+                            Icon(
+                                painterResource(tab.icon),
+                                tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
+                                modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
+                                contentDescription = stringResource(tab.labelRes),
+                            )
+                        },
+                        label = { DockText(stringResource(tab.labelRes)) },
+                    )
+                }
+            }
+            if (!navSearchStandalone) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    ShortNavigationBarItem(
+                        selected = false,
+                        onClick = openSearch,
+                        icon = {
+                            Icon(
+                                painterResource(R.drawable.ic_home_search),
+                                tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
+                                modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
+                                contentDescription = stringResource(R.string.common_search),
+                            )
+                        },
+                        label = { DockText(stringResource(R.string.common_search)) },
+                    )
+                }
             }
         }
-        HomeSearchButton(diameter = 48.dp, iconScale = 1f, onClick = openSearch)
+        if (navSearchStandalone) {
+            HomeSearchButton(
+                diameter = (NavMetrics.BAR_CROSS_DP * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * com.github.avbox.osc.ui.theme.ControlSizeState.scale(4)).dp.coerceAtLeast(48.dp),
+                iconScale = com.github.avbox.osc.ui.theme.ControlSizeState.scale(3) * com.github.avbox.osc.ui.theme.ControlSizeState.scale(5),
+                onClick = openSearch,
+            )
+        }
     }
 }

@@ -136,11 +136,19 @@ fun FloatingNavBar(
     interactive: () -> Boolean = { true },
     actionItem: GlassTabItem? = null,
     onActionClick: () -> Unit = {},
+    searchItem: GlassTabItem? = null,
+    onSearchClick: () -> Unit = {},
 ) {
-    val searchScale = if (tabs.size == 1) com.github.avbox.osc.ui.theme.ControlSizeState.scale(4) else 1f
     val tabsCount = tabs.size
-    val actionSlot = actionItem?.let { if (tabsCount == 4) com.github.avbox.osc.ui.page.DockStyle.order.indexOf(4) else NavMetrics.actionSlotFor(tabsCount) }
-    val slotCount = tabsCount + if (actionItem != null) 1 else 0
+    val liveSlot = actionItem?.let { if (tabsCount == 4) com.github.avbox.osc.ui.page.DockStyle.order.indexOf(4) else NavMetrics.actionSlotFor(tabsCount) }
+    val searchSlot = searchItem?.let { tabsCount + if (liveSlot != null) 1 else 0 }
+    val slotCount = tabsCount + (if (liveSlot != null) 1 else 0) + (if (searchSlot != null) 1 else 0)
+    fun slotOfTab(tab: Int): Int = if (liveSlot != null && tab >= liveSlot) tab + 1 else tab
+    fun tabIndexOfSlot(slot: Int): Int? {
+        if (slot == liveSlot || slot == searchSlot) return null
+        val shifted = if (liveSlot != null && slot > liveSlot) slot - 1 else slot
+        return shifted.takeIf { it in 0 until tabsCount }
+    }
     val isLightTheme = !isSystemInDarkTheme()
     val isBlurEnabled = config.navbarEnabled
     val isHorizontal = axis == NavAxis.Horizontal
@@ -194,11 +202,11 @@ fun FloatingNavBar(
         val dampedDragAnimationHolder = remember { DampedDragAnimationHolder() }
 
         val dampedDragAnimation = remember(
-            animationScope, tabsCount, slotCount, density, slotStridePx, isHorizontal, isLtr
+            animationScope, tabsCount, slotCount, liveSlot, searchSlot, density, slotStridePx, isHorizontal, isLtr
         ) {
             DampedDragAnimation(
                 animationScope = animationScope,
-                initialValue = NavMetrics.slotIndexOfTab(selectedTabIndex(), actionSlot).toFloat(),
+                initialValue = slotOfTab(selectedTabIndex()).toFloat(),
                 valueRange = 0f..maxOf(slotCount - 1, 0).toFloat(),
                 visibilityThreshold = 0.001f,
                 initialScale = 1f,
@@ -219,13 +227,17 @@ fun FloatingNavBar(
                 onDragStarted = {},
                 onDragStopped = {
                     val slot = targetValue.fastRoundToInt().fastCoerceIn(0, slotCount - 1)
-                    val page = NavMetrics.tabIndexOfSlot(slot, actionSlot)
-                    currentIndex = page
-                    animateToValue(NavMetrics.slotIndexOfTab(page, actionSlot).toFloat())
-                    if (page != selectedTabIndex()) {
-                        currentOnTabSelected(page)
+                    val page = tabIndexOfSlot(slot)
+                    if (page != null) {
+                        currentIndex = page
+                        animateToValue(slotOfTab(page).toFloat())
+                        if (page != selectedTabIndex()) {
+                            currentOnTabSelected(page)
+                        } else {
+                            currentOnReselected(page)
+                        }
                     } else {
-                        currentOnReselected(page)
+                        animateToValue(slotOfTab(selectedTabIndex()).toFloat())
                     }
                     animationScope.launch {
                         offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
@@ -251,9 +263,7 @@ fun FloatingNavBar(
         LaunchedEffect(selectedTabIndex, dampedDragAnimation) {
             snapshotFlow { selectedTabIndex() }.collectLatest { index ->
                 currentIndex = index
-                dampedDragAnimation.animateToValue(
-                    NavMetrics.slotIndexOfTab(index, actionSlot).toFloat()
-                )
+                dampedDragAnimation.animateToValue(slotOfTab(index).toFloat())
             }
         }
 
@@ -332,17 +342,21 @@ fun FloatingNavBar(
                     onDrawSurface = { drawRect(containerColor) }
                 )
                 .then(interactiveHighlight?.modifier ?: Modifier)
-                .crossAxisSize(axis, if (axis == NavAxis.Horizontal) 64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * searchScale else 64.dp)
+                .crossAxisSize(axis, if (axis == NavAxis.Horizontal) 64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) else 64.dp)
                 .mainAxisStretch(axis)
                 .padding(4.dp),
             horizontalContent = {
                 NavSlotsRow(
                     tabs = tabs,
                     actionItem = actionItem,
-                    actionSlot = actionSlot,
+                    liveSlot = liveSlot,
+                    searchItem = searchItem,
+                    searchSlot = searchSlot,
+                    slotCount = slotCount,
                     selectedTabIndex = selectedTabIndex,
                     onTabSelected = onTabSelected,
                     onActionClick = onActionClick,
+                    onSearchClick = onSearchClick,
                     interactive = interactive,
                 )
             },
@@ -350,10 +364,14 @@ fun FloatingNavBar(
                 NavSlotsColumn(
                     tabs = tabs,
                     actionItem = actionItem,
-                    actionSlot = actionSlot,
+                    liveSlot = liveSlot,
+                    searchItem = searchItem,
+                    searchSlot = searchSlot,
+                    slotCount = slotCount,
                     selectedTabIndex = selectedTabIndex,
                     onTabSelected = onTabSelected,
                     onActionClick = onActionClick,
+                    onSearchClick = onSearchClick,
                     interactive = interactive,
                 )
             },
@@ -400,7 +418,7 @@ fun FloatingNavBar(
                         onDrawSurface = { drawRect(containerColor) }
                     )
                     .then(interactiveHighlight?.modifier ?: Modifier)
-                    .crossAxisSize(axis, if (axis == NavAxis.Horizontal) (64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * searchScale - 8.dp) else 56.dp)
+                    .crossAxisSize(axis, if (axis == NavAxis.Horizontal) (64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) - 8.dp) else 56.dp)
                     .mainAxisStretch(axis)
                     .mainAxisPadding(axis, 4.dp)
                     .graphicsLayer(colorFilter = ColorFilter.tint(accentColor)),
@@ -408,10 +426,14 @@ fun FloatingNavBar(
                     NavSlotsRow(
                         tabs = tabs,
                         actionItem = actionItem,
-                        actionSlot = actionSlot,
+                        liveSlot = liveSlot,
+                        searchItem = searchItem,
+                        searchSlot = searchSlot,
+                        slotCount = slotCount,
                         selectedTabIndex = selectedTabIndex,
                         onTabSelected = onTabSelected,
                         onActionClick = onActionClick,
+                        onSearchClick = onSearchClick,
                         interactive = interactive,
                     )
                 },
@@ -419,10 +441,14 @@ fun FloatingNavBar(
                     NavSlotsColumn(
                         tabs = tabs,
                         actionItem = actionItem,
-                        actionSlot = actionSlot,
+                        liveSlot = liveSlot,
+                        searchItem = searchItem,
+                        searchSlot = searchSlot,
+                        slotCount = slotCount,
                         selectedTabIndex = selectedTabIndex,
                         onTabSelected = onTabSelected,
                         onActionClick = onActionClick,
+                        onSearchClick = onSearchClick,
                         interactive = interactive,
                     )
                 },
@@ -494,7 +520,7 @@ fun FloatingNavBar(
                         drawRect(Color.Black.copy(alpha = 0.03f * progress))
                     }
                 )
-                .crossAxisSize(axis, if (axis == NavAxis.Horizontal) (64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * searchScale - 8.dp) else 56.dp)
+                .crossAxisSize(axis, if (axis == NavAxis.Horizontal) (64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) - 8.dp) else 56.dp)
                 .mainAxisLength(
                     axis,
                     with(density) { ((totalStridePx - 8f.dp.toPx()) / slotCount).toDp() }
@@ -508,17 +534,21 @@ fun FloatingNavBar(
 private fun RowScope.NavSlotsRow(
     tabs: List<GlassTabItem>,
     actionItem: GlassTabItem?,
-    actionSlot: Int?,
+    liveSlot: Int?,
+    searchItem: GlassTabItem?,
+    searchSlot: Int?,
+    slotCount: Int,
     selectedTabIndex: () -> Int,
     onTabSelected: (Int) -> Unit,
     onActionClick: () -> Unit,
+    onSearchClick: () -> Unit,
     interactive: () -> Boolean,
 ) {
     val currentIndex = selectedTabIndex()
     val enabled = interactive()
-    repeat(tabs.size + if (actionItem != null) 1 else 0) { slot ->
-        if (actionItem != null && slot == actionSlot) {
-            NavTabItem(
+    repeat(slotCount) { slot ->
+        when {
+            actionItem != null && slot == liveSlot -> NavTabItem(
                 tab = actionItem,
                 selected = false,
                 enabled = enabled,
@@ -526,15 +556,26 @@ private fun RowScope.NavSlotsRow(
                 role = Role.Button,
                 modifier = Modifier.fillMaxHeight().weight(1f),
             )
-        } else {
-            val index = NavMetrics.tabIndexOfSlot(slot, actionSlot)
-            NavTabItem(
-                tab = tabs[index],
-                selected = index == currentIndex,
+
+            searchItem != null && slot == searchSlot -> NavTabItem(
+                tab = searchItem,
+                selected = false,
                 enabled = enabled,
-                onClick = { onTabSelected(index) },
+                onClick = onSearchClick,
+                role = Role.Button,
                 modifier = Modifier.fillMaxHeight().weight(1f),
             )
+
+            else -> {
+                val index = if (actionItem != null && liveSlot != null && slot > liveSlot) slot - 1 else slot
+                if (index in tabs.indices) NavTabItem(
+                    tab = tabs[index],
+                    selected = index == currentIndex,
+                    enabled = enabled,
+                    onClick = { onTabSelected(index) },
+                    modifier = Modifier.fillMaxHeight().weight(1f),
+                )
+            }
         }
     }
 }
@@ -543,17 +584,21 @@ private fun RowScope.NavSlotsRow(
 private fun ColumnScope.NavSlotsColumn(
     tabs: List<GlassTabItem>,
     actionItem: GlassTabItem?,
-    actionSlot: Int?,
+    liveSlot: Int?,
+    searchItem: GlassTabItem?,
+    searchSlot: Int?,
+    slotCount: Int,
     selectedTabIndex: () -> Int,
     onTabSelected: (Int) -> Unit,
     onActionClick: () -> Unit,
+    onSearchClick: () -> Unit,
     interactive: () -> Boolean,
 ) {
     val currentIndex = selectedTabIndex()
     val enabled = interactive()
-    repeat(tabs.size + if (actionItem != null) 1 else 0) { slot ->
-        if (actionItem != null && slot == actionSlot) {
-            NavTabItem(
+    repeat(slotCount) { slot ->
+        when {
+            actionItem != null && slot == liveSlot -> NavTabItem(
                 tab = actionItem,
                 selected = false,
                 enabled = enabled,
@@ -561,15 +606,26 @@ private fun ColumnScope.NavSlotsColumn(
                 role = Role.Button,
                 modifier = Modifier.fillMaxWidth().height(NavMetrics.SLOT_MAIN_DP.dp),
             )
-        } else {
-            val index = NavMetrics.tabIndexOfSlot(slot, actionSlot)
-            NavTabItem(
-                tab = tabs[index],
-                selected = index == currentIndex,
+
+            searchItem != null && slot == searchSlot -> NavTabItem(
+                tab = searchItem,
+                selected = false,
                 enabled = enabled,
-                onClick = { onTabSelected(index) },
+                onClick = onSearchClick,
+                role = Role.Button,
                 modifier = Modifier.fillMaxWidth().height(NavMetrics.SLOT_MAIN_DP.dp),
             )
+
+            else -> {
+                val index = if (actionItem != null && liveSlot != null && slot > liveSlot) slot - 1 else slot
+                if (index in tabs.indices) NavTabItem(
+                    tab = tabs[index],
+                    selected = index == currentIndex,
+                    enabled = enabled,
+                    onClick = { onTabSelected(index) },
+                    modifier = Modifier.fillMaxWidth().height(NavMetrics.SLOT_MAIN_DP.dp),
+                )
+            }
         }
     }
 }
@@ -584,8 +640,6 @@ private fun NavTabItem(
     role: Role = Role.Tab,
 ) {
     val scale = LocalNavTabScale.current
-    val searchScale = if (tab.iconRes == com.github.avbox.osc.R.drawable.ic_home_search) com.github.avbox.osc.ui.theme.ControlSizeState.scale(4) else 1f
-    val iconScale = if (tab.iconRes == com.github.avbox.osc.R.drawable.ic_home_search) com.github.avbox.osc.ui.theme.ControlSizeState.scale(5) else 1f
     val iconColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer
     else MaterialTheme.colorScheme.onSurfaceVariant
     val textColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer
@@ -612,10 +666,8 @@ private fun NavTabItem(
             painter = painterResource(tab.iconRes),
             contentDescription = null,
             tint = com.github.avbox.osc.ui.page.DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: iconColor,
-            modifier = Modifier.size(minOf(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3) * iconScale, (64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * searchScale - 26.dp).coerceAtLeast(12.dp)))
+            modifier = Modifier.size(minOf(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3), (64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) - 26.dp).coerceAtLeast(12.dp)))
         )
-        if (selected) {
-            com.github.avbox.osc.ui.page.DockText(tab.label, textColor)
-        }
+        com.github.avbox.osc.ui.page.DockText(tab.label, textColor)
     }
 }

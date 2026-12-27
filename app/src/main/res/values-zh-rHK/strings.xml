@@ -24,6 +24,8 @@
     <string name="settings_nav_animation_disable">禁用導航動畫</string>
     <string name="settings_nav_live_hidden">導航欄隱藏直播</string>
     <string name="settings_nav_brands_hidden">導航欄隱藏廠牌</string>
+    <string name="settings_nav_search_standalone">搜尋按鈕獨立顯示</string>
+    <string name="settings_nav_search_standalone_subtitle">開啟後顯示在右下角，關閉後併入導航欄</string>
     <string name="time_ago_days">%1$d 日前</string>
     <string name="theme_app_controls">應用控件</string>
     <string name="settings_music_page_subtitle">識別為純音頻時自動開啟</string>

@@ -496,6 +496,8 @@
     <string name="settings_nav_animation_disable">停用導覽動畫</string>
     <string name="settings_nav_live_hidden">導覽列隱藏直播</string>
     <string name="settings_nav_brands_hidden">導覽列隱藏廠牌</string>
+    <string name="settings_nav_search_standalone">搜尋按鈕獨立顯示</string>
+    <string name="settings_nav_search_standalone_subtitle">開啟後顯示在右下角，關閉後併入導覽列</string>
     <string name="settings_auto_switch_line">自動換線</string>
     <string name="settings_m3u8_purify">M3U8 淨化</string>
     <string name="settings_danmu_switch">彈幕開關</string>

@@ -53,6 +53,7 @@ private val indexEntries = listOf(
     6 to R.string.settings_nav_animation_disable,
     7 to R.string.settings_nav_live_hidden,
     7 to R.string.settings_nav_brands_hidden,
+    7 to R.string.settings_nav_search_standalone,
     4 to R.string.settings_history_merge,
     4 to R.string.settings_incognito,
     4 to R.string.settings_gesture_disable,

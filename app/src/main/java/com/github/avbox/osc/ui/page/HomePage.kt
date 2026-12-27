@@ -325,7 +325,7 @@ internal fun HomePage(
     val quickMenuScheme = MaterialTheme.colorScheme
     val background = HomeBackground(
         surface = immersiveContainer, whiteText = whiteText, grid = ordinary,
-        poster = backdropPic.takeIf { !wideHome && heroBackdropEnabled && it.isNotBlank() },
+        poster = backdropPic.takeIf { heroBackdropEnabled && it.isNotBlank() },
         fallback = sitePic, immersive = dualAtmosphere,
     )
     val backdropContainer = background.container
@@ -544,7 +544,7 @@ internal fun HomePage(
                                     onBackdropSeed = { argb -> backdropSeed = argb },
                                     onPosterPic = { pic, site -> backdropPic = pic; sitePic = site },
                                     onCardClick = { video -> handleCardClick(vm, video, context) },
-                                    fadeToBackdrop = heroBackdropEnabled && !wideHome,
+                                    fadeToBackdrop = heroBackdropEnabled,
                                     scrollOffset = { if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 0 },
                                     loadDoubanRating = vm::heroDoubanRating,
                                     loadRatings = vm::heroRatings,

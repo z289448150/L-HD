@@ -132,6 +132,15 @@ internal fun PreferenceControls(section: Int) {
                         onCheckedChange = { UiSettingsState.navBrandsHidden = it },
                     )
                 }
+                SettingsCard(SettingsCardPosition.LAST) {
+                    SettingsSwitchRow(
+                        title = stringResource(R.string.settings_nav_search_standalone),
+                        leadingIconRes = R.drawable.ic_home_search,
+                        subtitle = stringResource(R.string.settings_nav_search_standalone_subtitle),
+                        checked = uiConfig.navSearchStandalone,
+                        onCheckedChange = { UiSettingsState.navSearchStandalone = it },
+                    )
+                }
     }
     if (section == 4 || section == -1) SettingsGroup(title = null) {
                 SettingsCard(SettingsCardPosition.FIRST) {

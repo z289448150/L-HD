@@ -77,6 +77,7 @@ object KVKeys {
     const val NAV_ANIMATION_DISABLED = "nav_animation_disabled"
     const val NAV_LIVE_HIDDEN = "nav_live_hidden"
     const val NAV_BRANDS_HIDDEN = "nav_brands_hidden"
+    const val NAV_SEARCH_STANDALONE = "nav_search_standalone"
     const val MUSIC_AUTO_OPEN_PAGE = "music_auto_open_page"
     const val SEARCH_THREADS = "search_threads"
     const val SEARCH_THREADS_DEFAULT = 32

@@ -14,7 +14,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.avbox.osc.R
 import com.github.avbox.osc.testing.TestApplication
 import com.github.avbox.osc.ui.components.SearchFieldContent
-import com.github.avbox.osc.ui.page.HomeSearchButton
 import com.github.avbox.osc.ui.page.HomeSurfaceNavigationBar
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -25,7 +24,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], application = TestApplication::class)
-class HomeSearchButtonTest {
+class NavSearchIntegrationTest {
     @get:Rule val compose = createAndroidComposeRule<ComposeTestActivity>()
 
     @Test fun posterCountsFitInsideMargins() {
@@ -56,16 +55,39 @@ class HomeSearchButtonTest {
             val lastTab = compose.onNodeWithContentDescription(compose.activity.getString(R.string.tab_mine))
                 .assertIsDisplayed().assertHasClickAction()
             val search = compose.onNodeWithContentDescription(compose.activity.getString(R.string.common_search))
-                .assertIsDisplayed().assertHasClickAction().assertWidthIsEqualTo(48.dp)
+                .assertIsDisplayed().assertHasClickAction()
             assertTrue(lastTab.fetchSemanticsNode().boundsInRoot.right <= search.fetchSemanticsNode().boundsInRoot.left)
             search.performTouchInput { click() }
         }
         compose.runOnIdle { assertEquals(2, clicks) }
     }
 
+    @Test fun standaloneSearchButtonSitsOutsideTheBar() {
+        var clicks = 0
+        compose.setContent {
+            Box(Modifier.width(360.dp)) {
+                HomeSurfaceNavigationBar(
+                    selectedPage = 0,
+                    navLiveHidden = false,
+                    navSearchStandalone = true,
+                    selectTab = { error("Search changed page") },
+                    openLive = { error("Search opened live TV") },
+                    openSearch = { clicks++ },
+                )
+            }
+        }
+        val lastTab = compose.onNodeWithContentDescription(compose.activity.getString(R.string.tab_mine))
+            .assertIsDisplayed().assertHasClickAction()
+        val search = compose.onNodeWithContentDescription(compose.activity.getString(R.string.common_search))
+            .assertIsDisplayed().assertHasClickAction().assertWidthIsEqualTo(48.dp)
+        assertTrue(lastTab.fetchSemanticsNode().boundsInRoot.right <= search.fetchSemanticsNode().boundsInRoot.left)
+        search.performTouchInput { click() }
+        compose.runOnIdle { assertEquals(1, clicks) }
+    }
+
     @Test
     @Config(sdk = [28], qualifiers = "w355dp-h768dp-400dpi")
-    fun classicFiveItemBarHasSeparateSearchAtRightOnOlderAndroid() {
+    fun classicBarKeepsSearchInsideTheBarOnOlderAndroid() {
         val taps = mutableListOf<String>()
         compose.setContent {
             HomeSurfaceNavigationBar(
@@ -112,15 +134,6 @@ class HomeSearchButtonTest {
         search.assertIsDisplayed().performTouchInput { click() }
         compose.onNode(hasSetTextAction()).assertIsFocused().performTextInput("Movie")
         search.performTouchInput { click() }
-        compose.runOnIdle { assertEquals(1, clicks) }
-    }
-
-    @Test fun largeIconKeepsSquareButtonAndSingleClick() {
-        var clicks = 0
-        compose.setContent { HomeSearchButton(48.dp, 2f) { clicks++ } }
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.common_search))
-            .assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
-            .performTouchInput { click() }
         compose.runOnIdle { assertEquals(1, clicks) }
     }
 }
