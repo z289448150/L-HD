@@ -92,6 +92,7 @@ import com.github.avbox.osc.ui.theme.LiquidGlassState
 import com.github.avbox.osc.util.ActivityStack
 import com.github.avbox.osc.boot.BootGuard
 import com.github.avbox.osc.util.HomeSettings
+import com.github.avbox.osc.web.WebModule
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import kotlinx.coroutines.launch
@@ -101,6 +102,7 @@ internal enum class AppTab(@StringRes val labelRes: Int, @DrawableRes val icon: 
     BRANDS(R.string.tab_brands, R.drawable.ic_dock_brands),
     RECORDS(R.string.tab_records, R.drawable.ic_dock_records),
     SETTINGS(R.string.tab_mine, R.drawable.ic_dock_mine),
+    WEB(R.string.tab_web, R.drawable.ic_dock_web),
 }
 
 @Composable
@@ -186,6 +188,10 @@ private fun MainContent() {
     val navLiveHidden = navConfig.navLiveHidden
     val navBrandsHidden = navConfig.navBrandsHidden
     val navSearchStandalone = navConfig.navSearchStandalone
+    val webImmersive = remember { androidx.compose.runtime.mutableStateOf(false) }
+    LaunchedEffect(pagerState.currentPage) {
+        if (AppTab.entries.getOrNull(pagerState.currentPage) != AppTab.WEB) webImmersive.value = false
+    }
     val selectTab: (Int) -> Unit = remember(scope, pagerState) {
         { index ->
             scope.launch {
@@ -264,8 +270,14 @@ private fun MainContent() {
         else -> PaddingValues(0.dp)
     }
     val tabLabels = AppTab.entries.map { stringResource(it.labelRes) }
-    val pages = remember(navBrandsHidden) {
-        DockStyle.order.filter { it != 4 && !(navBrandsHidden && it == AppTab.BRANDS.ordinal) }
+    val pages = remember(DockStyle.order, navBrandsHidden) {
+        DockStyle.order.filter { it != DOCK_LIVE_SLOT && !(navBrandsHidden && it == AppTab.BRANDS.ordinal) }
+    }
+    val liveActionSlot = remember(DockStyle.order, navBrandsHidden) {
+        val livePosition = DockStyle.order.indexOf(DOCK_LIVE_SLOT)
+        if (livePosition < 0) null else DockStyle.order.take(livePosition).count {
+            it != DOCK_LIVE_SLOT && !(navBrandsHidden && it == AppTab.BRANDS.ordinal)
+        }
     }
     val glassTabs = remember(tabLabels, pages) {
         pages.map { index -> GlassTabItem(AppTab.entries[index].icon, tabLabels[index]) }
@@ -290,7 +302,7 @@ private fun MainContent() {
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 bottomBar = {
-                    if (surfaceNavVisible && !railMode) {
+                    if (surfaceNavVisible && !railMode && !webImmersive.value) {
                         HomeSurfaceNavigationBar(
                             modifier = navMotion,
                             selectedPage = pagerState.targetPage,
@@ -317,7 +329,7 @@ private fun MainContent() {
                 ) {
                     HorizontalPager(
                         state = pagerState,
-                        userScrollEnabled = navAnimationEnabled && pagerState.settledPage != AppTab.BRANDS.ordinal,
+                        userScrollEnabled = navAnimationEnabled && pagerState.settledPage != AppTab.BRANDS.ordinal && pagerState.settledPage != AppTab.WEB.ordinal,
                         beyondViewportPageCount = 3,
                         modifier = Modifier
                             .fillMaxSize()
@@ -356,12 +368,17 @@ private fun MainContent() {
                                     )
                                 }
                                 AppTab.SETTINGS -> SettingsPage(contentPadding = pageContentPadding)
+                                AppTab.WEB -> WebModule.Content(
+                                    modifier = Modifier.fillMaxSize(),
+                                    hideStatusBar = UiSettingsState.config.hideStatusBar,
+                                    onImmersiveChange = { webImmersive.value = it },
+                                )
                             }
                         }
                     }
                 }
             }
-            if (floating) {
+            if (floating && !webImmersive.value) {
                 val homeHorizontal = HomeSettings.layoutFlow.collectAsStateWithLifecycle().value ==
                     HomeSettings.HomeLayout.Horizontal
                 if (navAxis == NavAxis.Horizontal && !homeHorizontal) {
@@ -417,6 +434,7 @@ private fun MainContent() {
                                 interactive = { true },
                                 actionItem = if (navLiveHidden) null else liveActionItem,
                                 onActionClick = openLive,
+                                actionSlot = liveActionSlot,
                             )
                             if (navAxis == NavAxis.Horizontal) androidx.compose.runtime.CompositionLocalProvider(
                                 com.github.avbox.osc.ui.components.LocalTopBarGlassBackdrop provides
@@ -446,11 +464,12 @@ private fun MainContent() {
                             onActionClick = openLive,
                             searchItem = searchActionItem,
                             onSearchClick = openSearch,
+                            actionSlot = liveActionSlot,
                         )
                     }
                 }
             }
-            if (surfaceNavVisible && railMode) {
+            if (surfaceNavVisible && railMode && !webImmersive.value) {
                 NavigationRail(
                     modifier = Modifier
                         .align(Alignment.CenterStart)
@@ -460,7 +479,7 @@ private fun MainContent() {
                 ) {
                     val activeTab = AppTab.entries.getOrNull(pagerState.currentPage)
                     DockStyle.order.forEach { index ->
-                        if (index == 4) {
+                        if (index == DOCK_LIVE_SLOT) {
                             if (navLiveHidden) return@forEach
                             NavigationRailItem(
                                 selected = false,
@@ -530,7 +549,7 @@ internal fun HomeSurfaceNavigationBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             DockStyle.order.forEach { index ->
-                if (index == 4) {
+                if (index == DOCK_LIVE_SLOT) {
                     if (navLiveHidden) return@forEach
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                         ShortNavigationBarItem(

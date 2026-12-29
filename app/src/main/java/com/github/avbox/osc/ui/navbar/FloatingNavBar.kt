@@ -138,9 +138,13 @@ fun FloatingNavBar(
     onActionClick: () -> Unit = {},
     searchItem: GlassTabItem? = null,
     onSearchClick: () -> Unit = {},
+    actionSlot: Int? = null,
 ) {
     val tabsCount = tabs.size
-    val liveSlot = actionItem?.let { if (tabsCount == 4) com.github.avbox.osc.ui.page.DockStyle.order.indexOf(4) else NavMetrics.actionSlotFor(tabsCount) }
+    val liveSlot = actionItem?.let {
+        actionSlot ?: if (tabsCount == 4) com.github.avbox.osc.ui.page.DockStyle.order.indexOf(com.github.avbox.osc.ui.page.DOCK_LIVE_SLOT)
+        else NavMetrics.actionSlotFor(tabsCount)
+    }
     val searchSlot = searchItem?.let { tabsCount + if (liveSlot != null) 1 else 0 }
     val slotCount = tabsCount + (if (liveSlot != null) 1 else 0) + (if (searchSlot != null) 1 else 0)
     fun slotOfTab(tab: Int): Int = if (liveSlot != null && tab >= liveSlot) tab + 1 else tab

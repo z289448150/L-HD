@@ -18,11 +18,43 @@ import com.github.avbox.osc.R
 import com.github.avbox.osc.util.KV
 import kotlin.math.roundToInt
 
+/** 旧版顺序（[0,1,4,2,3] 中 4 为直播槽位）。 */
+private val legacyDockOrder = listOf(0, 1, 4, 2, 3)
+
+/** 当前顺序：AppTab 索引 0..4（网页为 4），直播动作槽为 [DOCK_LIVE_SLOT]。 */
+private val defaultDockOrder = listOf(0, 1, DOCK_LIVE_SLOT, 2, AppTab.WEB.ordinal, AppTab.SETTINGS.ordinal)
+
+internal const val DOCK_LIVE_SLOT = 5
+
+/**
+ * 把持久化的 dock.order 迁移到当前格式：
+ * - 旧 5 项顺序（含 4=直播）-> 把直播映射为 5，并把网页(4)插到「我的」之前；
+ * - 新 6 项顺序原样保留；
+ * - 其他异常值回退默认顺序。
+ */
+internal fun migrateDockOrder(saved: List<Int>): List<Int> {
+    return when {
+        saved.sorted() == defaultDockOrder.sorted() -> saved
+        saved.sorted() == legacyDockOrder.sorted() -> {
+            val mapped = saved.map { if (it == 4) DOCK_LIVE_SLOT else it }.toMutableList()
+            val mineIndex = mapped.indexOf(AppTab.SETTINGS.ordinal)
+            if (mineIndex >= 0) mapped.add(mineIndex, AppTab.WEB.ordinal) else mapped.add(AppTab.WEB.ordinal)
+            mapped
+        }
+        else -> defaultDockOrder
+    }
+}
+
+internal fun encodeDockOrder(order: List<Int>): Int = ("9" + order.joinToString("")).toInt()
+
 internal object DockStyle {
-    private val defaults = listOf(0,1,4,2,3)
+    private val defaults = defaultDockOrder
     private fun read(key: String, fallback: Int) = if (KV.initialized) KV.get("dock.$key", fallback) else fallback
-    var order by mutableStateOf(read("order", 901423).toString().drop(1).mapNotNull { it.digitToIntOrNull() }
-        .takeIf { it.sorted() == defaults.sorted() } ?: defaults)
+    var order by mutableStateOf(
+        migrateDockOrder(
+            read("order", 9015243).toString().removePrefix("9").mapNotNull { it.digitToIntOrNull() }
+        )
+    )
         private set
     val colors = listOf(Color.Unspecified, Color.White, Color.Black, Color(0xff408aff), Color(0xff00af89), Color(0xffe46588), Color(0xffea9523))
     var color by mutableStateOf(read("color", 0).coerceIn(colors.indices))
@@ -32,7 +64,7 @@ internal object DockStyle {
     fun move(i: Int, j: Int) {
         if (i !in order.indices || j !in order.indices || i == j) return
         order = order.toMutableList().apply { add(j, removeAt(i)) }
-        KV.put("dock.order", ("9" + order.joinToString("")).toInt())
+        KV.put("dock.order", encodeDockOrder(order))
     }
     fun reset() {
         order = defaults
