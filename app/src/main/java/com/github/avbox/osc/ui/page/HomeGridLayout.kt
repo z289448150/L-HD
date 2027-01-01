@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -130,6 +131,7 @@ internal fun HomeGridLayout(
     val partition = partitions.firstOrNull { it.sort.id == selectedSortId }
     val sort = partition?.sort ?: sorts.firstOrNull { it.id == selectedSortId }
     val navStart = contentPadding.calculateStartPadding(LocalLayoutDirection.current)
+    val navEnd = contentPadding.calculateEndPadding(LocalLayoutDirection.current)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -159,7 +161,7 @@ internal fun HomeGridLayout(
             val tabGridState = gridStates.getOrPut(tabId) { LazyGridState() }
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val gridColumns = com.github.avbox.osc.ui.libraryColumns(
-                (maxWidth - 32.dp - navStart).value.toInt(),
+                (maxWidth - 32.dp - navStart - navEnd).value.toInt(),
 
             )
             LazyVerticalGrid(
@@ -174,7 +176,7 @@ internal fun HomeGridLayout(
                     ),
                 contentPadding = PaddingValues(
                     start = 16.dp + navStart,
-                    end = 16.dp,
+                    end = 16.dp + navEnd,
                     top = HomeGridContentTopPadding,
                     bottom = 88.dp + contentPadding.calculateBottomPadding(),
                 ),

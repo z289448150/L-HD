@@ -134,6 +134,47 @@ internal fun PreferenceControls(section: Int) {
                 }
                 SettingsCard(SettingsCardPosition.LAST) {
                     SettingsSwitchRow(
+                        title = stringResource(R.string.settings_nav_web_hidden),
+                        leadingIconRes = R.drawable.ic_dock_web,
+                        checked = uiConfig.navWebHidden,
+                        onCheckedChange = { UiSettingsState.navWebHidden = it },
+                    )
+                }
+                SettingsCard(SettingsCardPosition.LAST) {
+                    val positionOptions = listOf(
+                        stringResource(R.string.settings_nav_position_bottom),
+                        stringResource(R.string.settings_nav_position_top),
+                        stringResource(R.string.settings_nav_position_start),
+                        stringResource(R.string.settings_nav_position_end),
+                    )
+                    val tabletMode = com.github.avbox.osc.ui.LayoutPreference.mode == "tablet"
+                    val currentPosition = uiConfig.navPosition
+                    SettingsOptionMenuRow(
+                        title = stringResource(R.string.settings_nav_position),
+                        leadingIconRes = R.drawable.ic_pref_nav_animation,
+                        subtitle = if (tabletMode) null else stringResource(R.string.settings_nav_position_tablet_only),
+                        valueText = positionOptions.getOrElse(currentPosition.ordinal) { positionOptions[0] },
+                        options = positionOptions,
+                        selectedIndex = currentPosition.ordinal,
+                        enabled = tabletMode,
+                        onSelect = { index ->
+                            com.github.avbox.osc.ui.navbar.NavPosition.entries.getOrNull(index)?.let {
+                                UiSettingsState.navPosition = it
+                            }
+                        },
+                    )
+                }
+                SettingsCard(SettingsCardPosition.LAST) {
+                    SettingsSwitchRow(
+                        title = stringResource(R.string.settings_nav_minimal),
+                        leadingIconRes = R.drawable.ic_pref_nav_animation,
+                        subtitle = stringResource(R.string.settings_nav_minimal_subtitle),
+                        checked = uiConfig.navMinimal,
+                        onCheckedChange = { UiSettingsState.navMinimal = it },
+                    )
+                }
+                SettingsCard(SettingsCardPosition.LAST) {
+                    SettingsSwitchRow(
                         title = stringResource(R.string.settings_nav_search_standalone),
                         leadingIconRes = R.drawable.ic_home_search,
                         subtitle = stringResource(R.string.settings_nav_search_standalone_subtitle),

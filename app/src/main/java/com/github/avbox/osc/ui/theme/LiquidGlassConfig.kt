@@ -3,7 +3,6 @@ package com.github.avbox.osc.ui.theme
 const val GLASS_BACKDROP_BAND_MARGIN_DP = 64
 
 data class LiquidGlassConfig(
-    val navbarEnabled: Boolean,
     val controlsEnabled: Boolean,
     val blurDp: Float,
     val distortionDp: Float,

@@ -95,7 +95,7 @@ internal object DockStyle {
             items = dock.order,
             modifier = Modifier.fillMaxWidth().height(68.dp * sizes.scale(2)).background(
                 MaterialTheme.colorScheme.primaryContainer.copy(
-                    alpha = if (glass.navbarEnabled) (1f - glass.translucency).coerceIn(.2f, 1f) else 1f
+                    alpha = (1f - glass.translucency).coerceIn(.2f, 1f)
                 ), RoundedCornerShape(30.dp)
             ),
             onMove = dock::move,

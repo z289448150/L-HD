@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -70,6 +71,7 @@ fun RecordsPage(
     val collectVm: CollectViewModel = viewModel()
 
     val navStart = contentPadding.calculateStartPadding(LocalLayoutDirection.current)
+    val navEnd = contentPadding.calculateEndPadding(LocalLayoutDirection.current)
     val navBottom = contentPadding.calculateBottomPadding()
 
     val historyItems by historyVm.items.collectAsStateWithLifecycle()
@@ -210,7 +212,7 @@ fun RecordsPage(
             }
         },
     ) { topPad, _ ->
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().padding(end = navEnd)) {
             RecordsTabs(mode, { mode = it }, Modifier.fillMaxWidth()
                 .padding(start = 16.dp + navStart, end = 16.dp, top = topPad + 8.dp))
             AnimatedContent(

@@ -179,9 +179,11 @@ internal fun BrandPage(
     Box(Modifier.fillMaxSize().background(theme.surface).background(Brush.verticalGradient(listOf(bg.copy(.32f),theme.surface)))
         .background(Brush.radialGradient(listOf(theme.primary.copy(.09f),Color.Transparent)))){
         val safeTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val navTop = padding.calculateTopPadding()
         Column(Modifier.fillMaxSize().nestedScroll(scroll).padding(
             start=padding.calculateStartPadding(LocalLayoutDirection.current)+14.dp,
-            end=14.dp, top=if(searching || !hidden.value) safeTop else 0.dp)) {
+            end=padding.calculateEndPadding(LocalLayoutDirection.current)+14.dp,
+            top=if(navTop > 0.dp) safeTop + navTop else if(searching || !hidden.value) safeTop else 0.dp)) {
                 if (selected != null) CompositionLocalProvider(LocalPosterEffect provides effect) {
                     CollectionGrid(selected, vm, bottom, { hidden.value = false }) { id = "" }
                 } else {

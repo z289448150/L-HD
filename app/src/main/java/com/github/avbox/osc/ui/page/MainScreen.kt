@@ -12,9 +12,16 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -22,6 +29,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,10 +48,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -61,6 +65,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.graphicsLayer
@@ -82,11 +87,15 @@ import com.github.avbox.osc.ui.components.LocalSheetDismissThen
 import com.github.avbox.osc.ui.components.LocalSheetHost
 import com.github.avbox.osc.ui.components.SheetHost
 import com.github.avbox.osc.ui.components.SheetHostState
+import com.github.avbox.osc.ui.LayoutPreference
 import com.github.avbox.osc.ui.currentWindowWidthClass
 import com.github.avbox.osc.ui.navbar.FloatingNavBar
 import com.github.avbox.osc.ui.navbar.GlassTabItem
 import com.github.avbox.osc.ui.navbar.NavAxis
+import com.github.avbox.osc.ui.navbar.NavCollapsedCapsule
 import com.github.avbox.osc.ui.navbar.NavMetrics
+import com.github.avbox.osc.ui.navbar.NavPosition
+import com.github.avbox.osc.ui.navbar.rememberVerticalNavWidth
 import com.github.avbox.osc.ui.settings.UiSettingsState
 import com.github.avbox.osc.ui.theme.LiquidGlassState
 import com.github.avbox.osc.util.ActivityStack
@@ -143,7 +152,19 @@ private fun BootErrorDialog(msg: String) {
 private fun MainContent() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val pagerState = rememberPagerState(pageCount = { AppTab.entries.size })
+    // 页面物理顺序跟随底部导航显示顺序（DockStyle.order 去掉直播槽），
+    // 切页动画方向才会和导航栏顺序一致（此前按 AppTab 索引排，网页/我的 方向相反）
+    val tabOrder = remember(DockStyle.order) { DockStyle.order.filter { it != DOCK_LIVE_SLOT } }
+    val pagerState = rememberPagerState(pageCount = { tabOrder.size })
+    val selectedOrdinal = remember { androidx.compose.runtime.mutableIntStateOf(AppTab.HOME.ordinal) }
+    // Dock 顺序变化时保持当前板块不变
+    LaunchedEffect(tabOrder) {
+        val page = tabOrder.indexOf(selectedOrdinal.intValue)
+        if (page >= 0 && page != pagerState.currentPage) pagerState.scrollToPage(page)
+    }
+    LaunchedEffect(pagerState.settledPage) {
+        tabOrder.getOrNull(pagerState.settledPage)?.let { selectedOrdinal.intValue = it }
+    }
     val brandId = androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf("") }
     val brandSearch = remember { androidx.compose.runtime.mutableStateOf(false) }
     val homeViewModel: HomeViewModel = viewModel()
@@ -184,21 +205,27 @@ private fun MainContent() {
 
     val sheetHost = remember { SheetHostState() }
     val navConfig = UiSettingsState.config
-    val navAnimationEnabled = !navConfig.navAnimationDisabled
     val navLiveHidden = navConfig.navLiveHidden
     val navBrandsHidden = navConfig.navBrandsHidden
     val navSearchStandalone = navConfig.navSearchStandalone
+    val navMinimal = navConfig.navMinimal
     val webImmersive = remember { androidx.compose.runtime.mutableStateOf(false) }
+    val webPageColor = remember { androidx.compose.runtime.mutableStateOf<Int?>(null) }
     LaunchedEffect(pagerState.currentPage) {
-        if (AppTab.entries.getOrNull(pagerState.currentPage) != AppTab.WEB) webImmersive.value = false
+        if (AppTab.entries.getOrNull(tabOrder.getOrElse(pagerState.currentPage) { -1 }) != AppTab.WEB) webImmersive.value = false
     }
-    val selectTab: (Int) -> Unit = remember(scope, pagerState) {
-        { index ->
-            scope.launch {
-                if (!UiSettingsState.config.navAnimationDisabled) {
-                    pagerState.animateScrollToPage(index)
-                } else {
-                    pagerState.scrollToPage(index)
+    // 参数为 AppTab.ordinal，按底部导航显示顺序映射到 pager 页索引后再滚动
+    val selectTab: (Int) -> Unit = remember(scope, pagerState, tabOrder) {
+        { ordinal ->
+            val page = tabOrder.indexOf(ordinal)
+            if (page >= 0) {
+                selectedOrdinal.intValue = ordinal
+                scope.launch {
+                    if (!UiSettingsState.config.navAnimationDisabled) {
+                        pagerState.animateScrollToPage(page)
+                    } else {
+                        pagerState.scrollToPage(page)
+                    }
                 }
             }
         }
@@ -213,8 +240,7 @@ private fun MainContent() {
         }
     }
     val liquidGlassConfig = LiquidGlassState.config
-    val liquidGlassEnabled = liquidGlassConfig.navbarEnabled &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val liquidGlassEnabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val liquidBackdropBgColor = MaterialTheme.colorScheme.surfaceContainer
     val liquidBackdropOnDraw: ContentDrawScope.() -> Unit =
         remember(liquidBackdropBgColor) {
@@ -231,110 +257,126 @@ private fun MainContent() {
     val layoutDirection = LocalLayoutDirection.current
 
     val tablet = com.github.avbox.osc.ui.adaptive().tablet
-    val currentTab = AppTab.entries.getOrNull(pagerState.currentPage)
+    val currentTab = AppTab.entries.getOrNull(tabOrder.getOrElse(pagerState.currentPage) { -1 })
     val homeActive = currentTab == AppTab.HOME
     val homeHidden = remember(homeActive, density, tablet) { androidx.compose.runtime.mutableStateOf(false) }
     val brandActive = currentTab == AppTab.BRANDS
     val navHidden = remember(brandActive, density, tablet) { androidx.compose.runtime.mutableStateOf(false) }
-    val slide = androidx.compose.animation.core.animateFloatAsState(
-        if ((brandActive && navHidden.value) || (homeActive && homeHidden.value)) 1f else 0f,
-        animationSpec = androidx.compose.animation.core.tween(190), label = "brandNavigation")
-    val navMotion = Modifier.graphicsLayer { translationY = size.height * slide.value }
-    val navAxis = NavAxis.Horizontal
-    val floating = liquidGlassEnabled || tablet
+    // 极简风格导航只在横屏生效；竖屏（尤其小屏手机）完全沿用原有导航逻辑
+    val landscape = LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
+    val minimalNavActive = navMinimal && landscape
+    // 导航栏位置仅在“界面布局模式 = 平板模式”生效，其他模式回退底部
+    val navPosition = if (LayoutPreference.mode == "tablet") navConfig.navPosition else NavPosition.BOTTOM
+    val navAxis = navPosition.axis
+    // 暂时移除“下滑收起为小胶囊”：导航栏在上/下/左/右所有位置都常驻显示
+    val navCollapsed = false
+    val homeCollapse = androidx.compose.animation.core.animateFloatAsState(
+        if (navCollapsed) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(
+            340,
+            easing = androidx.compose.animation.core.FastOutSlowInEasing,
+        ), label = "homeNavCollapse")
     val railMode = navAxis == NavAxis.Vertical
-    val surfaceNavVisible = !floating
     val navBarsPadding = WindowInsets.navigationBars.asPaddingValues()
     val navBandExtent = NavMetrics.BAND_EXTENT_DP.dp
-    val liquidBackdropBounds: (Size) -> Rect? = remember(density, navBandExtent, navAxis) {
+    val liquidBackdropBounds: (Size) -> Rect? = remember(density, navBandExtent, navPosition) {
         { size ->
             val extentPx = with(density) { navBandExtent.toPx() }
-            if (navAxis == NavAxis.Horizontal) {
-                Rect(0f, size.height - extentPx, size.width, size.height)
-            } else {
-                Rect(0f, 0f, extentPx, size.height)
+            when (navPosition) {
+                NavPosition.BOTTOM -> Rect(0f, size.height - extentPx, size.width, size.height)
+                NavPosition.TOP -> Rect(0f, 0f, size.width, extentPx)
+                NavPosition.START -> Rect(0f, 0f, extentPx, size.height)
+                NavPosition.END -> Rect(size.width - extentPx, 0f, size.width, size.height)
             }
         }
     }
-    val navReserve = NavMetrics.reserveDp(floating, navAxis).dp
-    val pageContentPadding: PaddingValues = when {
-        railMode -> PaddingValues(
-            start = navReserve + navBarsPadding.calculateStartPadding(layoutDirection),
-            bottom = navBarsPadding.calculateBottomPadding(),
-        )
-
-        floating -> PaddingValues(
-            bottom = navBarsPadding.calculateBottomPadding() + navReserve,
-        )
-
-        else -> PaddingValues(0.dp)
-    }
+    val navReserve = NavMetrics.FLOATING_OVERLAY_DP.dp
+    val navBarCross = 64.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2)
+    // 顶部导航占位：与顶部栏垂直居中，底部留一个 MARGIN；供设置标题/厂牌/网页等避让
+    val topNavInset = ((64.dp - navBarCross) / 2).coerceAtLeast(0.dp) + navBarCross + NavMetrics.MARGIN_DP.dp
     val tabLabels = AppTab.entries.map { stringResource(it.labelRes) }
-    val pages = remember(DockStyle.order, navBrandsHidden) {
-        DockStyle.order.filter { it != DOCK_LIVE_SLOT && !(navBrandsHidden && it == AppTab.BRANDS.ordinal) }
+    val navWebHidden = navConfig.navWebHidden
+    val pages = remember(DockStyle.order, navBrandsHidden, navWebHidden) {
+        DockStyle.order.filter {
+            it != DOCK_LIVE_SLOT &&
+                !(navBrandsHidden && it == AppTab.BRANDS.ordinal) &&
+                !(navWebHidden && it == AppTab.WEB.ordinal)
+        }
     }
-    val liveActionSlot = remember(DockStyle.order, navBrandsHidden) {
+    val liveActionSlot = remember(DockStyle.order, navBrandsHidden, navWebHidden) {
         val livePosition = DockStyle.order.indexOf(DOCK_LIVE_SLOT)
         if (livePosition < 0) null else DockStyle.order.take(livePosition).count {
-            it != DOCK_LIVE_SLOT && !(navBrandsHidden && it == AppTab.BRANDS.ordinal)
+            it != DOCK_LIVE_SLOT &&
+                !(navBrandsHidden && it == AppTab.BRANDS.ordinal) &&
+                !(navWebHidden && it == AppTab.WEB.ordinal)
         }
     }
     val glassTabs = remember(tabLabels, pages) {
         pages.map { index -> GlassTabItem(AppTab.entries[index].icon, tabLabels[index]) }
     }
+    val homeTabItem = remember(tabLabels) { GlassTabItem(AppTab.HOME.icon, tabLabels[AppTab.HOME.ordinal]) }
+    val brandTabItem = remember(tabLabels) { GlassTabItem(AppTab.BRANDS.icon, tabLabels[AppTab.BRANDS.ordinal]) }
     val liveActionLabel = stringResource(R.string.common_live)
     val liveActionItem = remember(liveActionLabel) { GlassTabItem(R.drawable.ic_dock_live, liveActionLabel) }
     val searchLabel = stringResource(R.string.common_search)
     val searchActionItem = remember(searchLabel) { GlassTabItem(R.drawable.ic_home_search, searchLabel) }
+    // 竖向导航宽度随 Dock 字号自适应；内容按实际宽度 + 边距预留，必要时自动扩大
+    val navBaseColor = if (currentTab == AppTab.WEB) webPageColor.value?.let { Color(it) } else null
+    val verticalNavWidth = rememberVerticalNavWidth(buildList {
+        addAll(glassTabs.map { it.label })
+        if (!navLiveHidden) add(liveActionLabel)
+        if (!navSearchStandalone) add(searchLabel)
+    })
+    val sideReserve = maxOf(navReserve, verticalNavWidth + NavMetrics.MARGIN_DP.dp + 16.dp)
+    val pageContentPadding: PaddingValues = when (navPosition) {
+        NavPosition.BOTTOM -> PaddingValues(
+            bottom = navBarsPadding.calculateBottomPadding() + navReserve,
+        )
+        NavPosition.TOP -> PaddingValues(
+            top = topNavInset,
+            bottom = navBarsPadding.calculateBottomPadding(),
+        )
+        NavPosition.START -> PaddingValues(
+            start = sideReserve + navBarsPadding.calculateStartPadding(layoutDirection),
+            end = navBarsPadding.calculateEndPadding(layoutDirection),
+            bottom = navBarsPadding.calculateBottomPadding(),
+        )
+        NavPosition.END -> PaddingValues(
+            start = navBarsPadding.calculateStartPadding(layoutDirection),
+            end = sideReserve + navBarsPadding.calculateEndPadding(layoutDirection),
+            bottom = navBarsPadding.calculateBottomPadding(),
+        )
+    }
     val openLive: () -> Unit = remember(context) {
         { context.startActivity(Intent(context, LivePlayActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
     }
     val openSearch: () -> Unit = {
-        if (pagerState.currentPage == AppTab.BRANDS.ordinal) brandSearch.value = true
+        if (AppTab.entries.getOrNull(tabOrder.getOrElse(pagerState.currentPage) { -1 }) == AppTab.BRANDS) brandSearch.value = true
         else context.jumpToSearch("")
     }
     CompositionLocalProvider(
         LocalSheetHost provides sheetHost,
         LocalTopBarGlassPauseRecording provides pauseTopBarRecording,
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Scaffold(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                contentWindowInsets = WindowInsets(0, 0, 0, 0),
-                bottomBar = {
-                    if (surfaceNavVisible && !railMode && !webImmersive.value) {
-                        HomeSurfaceNavigationBar(
-                            modifier = navMotion,
-                            selectedPage = pagerState.targetPage,
-                            navLiveHidden = navLiveHidden,
-                            navBrandsHidden = navBrandsHidden,
-                            navSearchStandalone = navSearchStandalone,
-                            selectTab = selectTab,
-                            openLive = openLive,
-                            openSearch = openSearch,
-                        )
-                    }
-                },
-            ) { innerPadding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .then(
-                            if (liquidGlassEnabled) {
-                                Modifier.layerBackdrop(liquidBackdrop, liquidBackdropBounds, pauseGlassRecording)
-                            } else {
-                                Modifier
-                            }
-                        ),
-                ) {
-                    HorizontalPager(
-                        state = pagerState,
-                        userScrollEnabled = navAnimationEnabled && pagerState.settledPage != AppTab.BRANDS.ordinal && pagerState.settledPage != AppTab.WEB.ordinal,
-                        beyondViewportPageCount = 3,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .then(if (floating || brandActive) Modifier else Modifier.padding(innerPadding)),
-                    ) { page ->
+        Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .then(
+                        if (liquidGlassEnabled) {
+                            Modifier.layerBackdrop(liquidBackdrop, liquidBackdropBounds, pauseGlassRecording)
+                        } else {
+                            Modifier
+                        }
+                    ),
+            ) {
+                HorizontalPager(
+                    state = pagerState,
+                    // 禁用主界面左右滑动切换板块；点击导航仍走 animateScrollToPage，导航动画与底栏拖动不受影响
+                    userScrollEnabled = false,
+                    beyondViewportPageCount = 3,
+                    modifier = Modifier.fillMaxSize(),
+                ) { page ->
                         val pageLifecycleOwner = rememberLifecycleOwner(
                             maxLifecycle = if (page == pagerState.targetPage) {
                                 Lifecycle.State.RESUMED
@@ -343,7 +385,7 @@ private fun MainContent() {
                             }
                         )
                         CompositionLocalProvider(LocalLifecycleOwner provides pageLifecycleOwner) {
-                            when (AppTab.entries[page]) {
+                            when (AppTab.entries[tabOrder.getOrElse(page) { AppTab.HOME.ordinal }]) {
                                 AppTab.HOME -> HomePage(
                                     homeViewModel,
                                     pageContentPadding,
@@ -359,7 +401,7 @@ private fun MainContent() {
                                 ) {
                                     BrandPage(
                                         homeViewModel,
-                                        if (floating) pageContentPadding else innerPadding,
+                                        pageContentPadding,
                                         brandSearch,
                                         brandActive,
                                         navHidden,
@@ -372,41 +414,63 @@ private fun MainContent() {
                                     modifier = Modifier.fillMaxSize(),
                                     hideStatusBar = UiSettingsState.config.hideStatusBar,
                                     onImmersiveChange = { webImmersive.value = it },
+                                    topInset = if (navPosition == NavPosition.TOP) topNavInset else 0.dp,
+                                    contentPadding = if (navAxis == NavAxis.Vertical) pageContentPadding else PaddingValues(0.dp),
+                                    onPageBaseColorChange = { webPageColor.value = it },
                                 )
                             }
                         }
                     }
                 }
-            }
-            if (floating && !webImmersive.value) {
+            if (!webImmersive.value) {
                 val homeHorizontal = HomeSettings.layoutFlow.collectAsStateWithLifecycle().value ==
                     HomeSettings.HomeLayout.Horizontal
-                if (navAxis == NavAxis.Horizontal && !homeHorizontal) {
+                if ((navPosition == NavPosition.BOTTOM || navPosition == NavPosition.TOP) && !homeHorizontal) {
                     val scrimColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.9f)
+                    val scrimAtTop = navPosition == NavPosition.TOP
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(navBandExtent)
-                            .then(navMotion)
-                            .align(Alignment.BottomCenter)
-                            .background(Brush.verticalGradient(0f to Color.Transparent, 1f to scrimColor)),
+                            .graphicsLayer { alpha = 1f - homeCollapse.value }
+                            .align(if (scrimAtTop) Alignment.TopCenter else Alignment.BottomCenter)
+                            .background(
+                                if (scrimAtTop) {
+                                    Brush.verticalGradient(0f to scrimColor, 1f to Color.Transparent)
+                                } else {
+                                    Brush.verticalGradient(0f to Color.Transparent, 1f to scrimColor)
+                                }
+                            ),
                     )
                 }
                 Box(
-                    modifier = if (navAxis == NavAxis.Horizontal) {
-                        Modifier
+                    modifier = when (navPosition) {
+                        NavPosition.BOTTOM -> Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
-                            .then(navMotion)
                             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
                             .padding(horizontal = 16.dp)
                             .padding(bottom = NavMetrics.MARGIN_DP.dp)
-                    } else {
-                        Modifier
+                        NavPosition.TOP -> {
+                            // 与顶部栏（64dp 高）垂直居中对齐
+                            val topGap = ((64.dp - navBarCross) / 2).coerceAtLeast(0.dp)
+                            Modifier
+                                .align(Alignment.TopCenter)
+                                .fillMaxWidth()
+                                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
+                                .padding(horizontal = 16.dp)
+                                .padding(top = topGap)
+                        }
+                        NavPosition.START -> Modifier
                             .align(Alignment.CenterStart)
                             .windowInsetsPadding(WindowInsets.systemBars)
                             .padding(vertical = 16.dp)
                             .padding(start = NavMetrics.MARGIN_DP.dp)
+                        NavPosition.END -> Modifier
+                            .align(Alignment.CenterEnd)
+                            .windowInsetsPadding(WindowInsets.systemBars)
+                            .padding(vertical = 16.dp)
+                            .padding(end = NavMetrics.MARGIN_DP.dp)
                     },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -418,25 +482,49 @@ private fun MainContent() {
                     } else {
                         (screenWidth - 32f - 12f - searchSize.value).coerceAtLeast(240f).dp
                     }
-                    if (navSearchStandalone) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-                        ) {
+                    AnimatedContent(
+                        targetState = navCollapsed,
+                        transitionSpec = {
+                            val collapseEase = androidx.compose.animation.core.FastOutSlowInEasing
+                            (fadeIn(androidx.compose.animation.core.tween(360, easing = collapseEase)) +
+                                scaleIn(androidx.compose.animation.core.tween(360, easing = collapseEase), initialScale = 0.7f)) togetherWith
+                                (fadeOut(androidx.compose.animation.core.tween(260, easing = collapseEase)) +
+                                    scaleOut(androidx.compose.animation.core.tween(260, easing = collapseEase), targetScale = 0.7f))
+                        },
+                        contentAlignment = Alignment.Center,
+                        label = "homeNavCollapse",
+                    ) { collapsed ->
+                        if (collapsed) {
+                            NavCollapsedCapsule(
+                                tab = if (brandActive) brandTabItem else homeTabItem,
+                                backdrop = liquidBackdrop,
+                                config = liquidGlassConfig,
+                                glassEnabled = liquidGlassEnabled,
+                                onClick = {
+                                    if (brandActive) navHidden.value = false else homeHidden.value = false
+                                },
+                            )
+                        } else if (navSearchStandalone) {
+                        val navBarContent: @Composable () -> Unit = {
                             FloatingNavBar(
                                 modifier = if (navAxis == NavAxis.Horizontal) Modifier.widthIn(max = standaloneBarMax).fillMaxWidth() else Modifier,
                                 backdrop = liquidBackdrop,
                                 axis = navAxis,
-                                selectedTabIndex = { pages.indexOf(pagerState.targetPage).coerceAtLeast(0) },
+                                selectedTabIndex = { pages.indexOf(tabOrder.getOrElse(pagerState.targetPage) { -1 }).coerceAtLeast(0) },
                                 onTabSelected = { pages.getOrNull(it)?.let { slot -> selectTab(slot) } },
                                 tabs = glassTabs,
-                                config = liquidGlassConfig.copy(navbarEnabled = liquidGlassEnabled),
+                                config = liquidGlassConfig,
+                                glassEnabled = liquidGlassEnabled,
                                 interactive = { true },
                                 actionItem = if (navLiveHidden) null else liveActionItem,
                                 onActionClick = openLive,
                                 actionSlot = liveActionSlot,
+                                textOnly = minimalNavActive,
+                                barBaseColor = navBaseColor,
                             )
-                            if (navAxis == NavAxis.Horizontal) androidx.compose.runtime.CompositionLocalProvider(
+                        }
+                        val searchButtonContent: @Composable () -> Unit = {
+                            androidx.compose.runtime.CompositionLocalProvider(
                                 com.github.avbox.osc.ui.components.LocalTopBarGlassBackdrop provides
                                     (if (liquidGlassEnabled) liquidBackdrop else null)
                             ) {
@@ -447,6 +535,24 @@ private fun MainContent() {
                                 )
                             }
                         }
+                        // 独立搜索按钮始终紧跟导航栏，作为一组一起居中（横排跟随右侧，竖排跟随下方）
+                        if (navAxis == NavAxis.Horizontal) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                            ) {
+                                navBarContent()
+                                searchButtonContent()
+                            }
+                        } else {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                            ) {
+                                navBarContent()
+                                searchButtonContent()
+                            }
+                        }
                     } else {
                         FloatingNavBar(
                             modifier = if (navAxis == NavAxis.Horizontal) {
@@ -455,162 +561,25 @@ private fun MainContent() {
                             } else Modifier,
                             backdrop = liquidBackdrop,
                             axis = navAxis,
-                            selectedTabIndex = { pages.indexOf(pagerState.targetPage).coerceAtLeast(0) },
+                            selectedTabIndex = { pages.indexOf(tabOrder.getOrElse(pagerState.targetPage) { -1 }).coerceAtLeast(0) },
                             onTabSelected = { pages.getOrNull(it)?.let { slot -> selectTab(slot) } },
                             tabs = glassTabs,
-                            config = liquidGlassConfig.copy(navbarEnabled = liquidGlassEnabled),
+                            config = liquidGlassConfig,
+                            glassEnabled = liquidGlassEnabled,
                             interactive = { true },
                             actionItem = if (navLiveHidden) null else liveActionItem,
                             onActionClick = openLive,
                             searchItem = searchActionItem,
                             onSearchClick = openSearch,
                             actionSlot = liveActionSlot,
+                            textOnly = minimalNavActive,
+                            barBaseColor = navBaseColor,
                         )
                     }
-                }
-            }
-            if (surfaceNavVisible && railMode && !webImmersive.value) {
-                NavigationRail(
-                    modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .fillMaxHeight()
-                        .windowInsetsPadding(WindowInsets.systemBars),
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                ) {
-                    val activeTab = AppTab.entries.getOrNull(pagerState.currentPage)
-                    DockStyle.order.forEach { index ->
-                        if (index == DOCK_LIVE_SLOT) {
-                            if (navLiveHidden) return@forEach
-                            NavigationRailItem(
-                                selected = false,
-                                onClick = openLive,
-                                icon = {
-                                    Icon(
-                                        painterResource(liveActionItem.iconRes),
-                                        contentDescription = null,
-                                    )
-                                },
-                                label = { Text(liveActionItem.label) },
-                            )
-                            return@forEach
-                        }
-                        if (navBrandsHidden && index == AppTab.BRANDS.ordinal) return@forEach
-                        val tab = AppTab.entries[index]
-                        NavigationRailItem(
-                            selected = activeTab == tab,
-                            onClick = { selectTab(tab.ordinal) },
-                            icon = {
-                                Icon(
-                                    painterResource(tab.icon),
-                                    contentDescription = stringResource(tab.labelRes),
-                                )
-                            },
-                            label = { Text(stringResource(tab.labelRes)) },
-                        )
                     }
-                    NavigationRailItem(
-                        selected = false,
-                        onClick = openSearch,
-                        icon = {
-                            Icon(
-                                painterResource(searchActionItem.iconRes),
-                                contentDescription = stringResource(R.string.common_search),
-                            )
-                        },
-                        label = { Text(searchActionItem.label) },
-                    )
                 }
             }
             SheetHost(sheetHost)
-        }
-    }
-}
-
-@Composable
-internal fun HomeSurfaceNavigationBar(
-    selectedPage: Int,
-    navLiveHidden: Boolean,
-    selectTab: (Int) -> Unit,
-    openLive: () -> Unit,
-    openSearch: () -> Unit,
-    modifier: Modifier = Modifier,
-    navBrandsHidden: Boolean = false,
-    navSearchStandalone: Boolean = false,
-) {
-    val container = MaterialTheme.colorScheme.surfaceContainerHigh
-    Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).background(container)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-            .padding(end = if (navSearchStandalone) 8.dp else 0.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(
-            modifier = Modifier.weight(1f).heightIn(min = 64.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            DockStyle.order.forEach { index ->
-                if (index == DOCK_LIVE_SLOT) {
-                    if (navLiveHidden) return@forEach
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                        ShortNavigationBarItem(
-                            selected = false,
-                            onClick = openLive,
-                            icon = {
-                                Icon(
-                                    painterResource(R.drawable.ic_dock_live),
-                                    tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
-                                    modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
-                                    contentDescription = stringResource(R.string.common_live),
-                                )
-                            },
-                            label = { DockText(stringResource(R.string.common_live)) },
-                        )
-                    }
-                    return@forEach
-                }
-                if (navBrandsHidden && index == AppTab.BRANDS.ordinal) return@forEach
-                val tab = AppTab.entries[index]
-                val selected = selectedPage == tab.ordinal
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    ShortNavigationBarItem(
-                        selected = selected,
-                        onClick = { selectTab(tab.ordinal) },
-                        icon = {
-                            Icon(
-                                painterResource(tab.icon),
-                                tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
-                                modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
-                                contentDescription = stringResource(tab.labelRes),
-                            )
-                        },
-                        label = { DockText(stringResource(tab.labelRes)) },
-                    )
-                }
-            }
-            if (!navSearchStandalone) {
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    ShortNavigationBarItem(
-                        selected = false,
-                        onClick = openSearch,
-                        icon = {
-                            Icon(
-                                painterResource(R.drawable.ic_home_search),
-                                tint = DockStyle.tint.takeUnless { it == androidx.compose.ui.graphics.Color.Unspecified } ?: androidx.compose.material3.LocalContentColor.current,
-                                modifier = Modifier.size(24.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(3)),
-                                contentDescription = stringResource(R.string.common_search),
-                            )
-                        },
-                        label = { DockText(stringResource(R.string.common_search)) },
-                    )
-                }
-            }
-        }
-        if (navSearchStandalone) {
-            HomeSearchButton(
-                diameter = (NavMetrics.BAR_CROSS_DP * com.github.avbox.osc.ui.theme.ControlSizeState.scale(2) * com.github.avbox.osc.ui.theme.ControlSizeState.scale(4)).dp.coerceAtLeast(48.dp),
-                iconScale = com.github.avbox.osc.ui.theme.ControlSizeState.scale(3) * com.github.avbox.osc.ui.theme.ControlSizeState.scale(5),
-                onClick = openSearch,
-            )
         }
     }
 }

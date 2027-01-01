@@ -77,7 +77,10 @@ object KVKeys {
     const val NAV_ANIMATION_DISABLED = "nav_animation_disabled"
     const val NAV_LIVE_HIDDEN = "nav_live_hidden"
     const val NAV_BRANDS_HIDDEN = "nav_brands_hidden"
+    const val NAV_WEB_HIDDEN = "nav_web_hidden"
     const val NAV_SEARCH_STANDALONE = "nav_search_standalone"
+    const val NAV_MINIMAL = "nav_minimal"
+    const val NAV_POSITION = "nav_position"
     const val MUSIC_AUTO_OPEN_PAGE = "music_auto_open_page"
     const val SEARCH_THREADS = "search_threads"
     const val SEARCH_THREADS_DEFAULT = 32
@@ -128,7 +131,6 @@ object KVKeys {
     const val THEME_SEED = "theme_seed"
     const val THEME_PALETTE_STYLE = "theme_palette_style"
     const val THEME_PURE_BLACK = "theme_pure_black"
-    const val LIQUID_GLASS_NAVBAR = "liquid_glass_navbar"
     const val LIQUID_GLASS_CONTROLS = "liquid_glass_controls"
     const val LIQUID_GLASS_BLUR = "liquid_glass_blur"
     const val LIQUID_GLASS_DISTORTION = "liquid_glass_distortion"

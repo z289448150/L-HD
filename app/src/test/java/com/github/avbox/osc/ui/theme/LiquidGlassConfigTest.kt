@@ -7,7 +7,6 @@ import org.junit.Test
 class LiquidGlassConfigTest {
 
     private fun at(translucency: Float) = LiquidGlassConfig(
-        navbarEnabled = true,
         controlsEnabled = true,
         blurDp = 20f,
         distortionDp = 30f,

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -151,7 +152,9 @@ fun SettingsPage(
     contentPadding: PaddingValues = PaddingValues(0.dp),
 ) {
     val navStart = contentPadding.calculateStartPadding(LocalLayoutDirection.current)
+    val navEnd = contentPadding.calculateEndPadding(LocalLayoutDirection.current)
     val navBottom = contentPadding.calculateBottomPadding()
+    val titleTopInset = contentPadding.calculateTopPadding()
     val state by vm.state
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         vm.refreshState()
@@ -208,7 +211,7 @@ fun SettingsPage(
 
     val transfer by UpdateDownloadService.state.collectAsState()
 
-    CatSettingsHub(versionName, navStart, navBottom) { section, openUpdates ->
+    CatSettingsHub(versionName, navStart, navBottom, navEnd, titleTopInset) { section, openUpdates ->
         when (section) {
             0 -> ResourceControls()
             1 -> LiveControls()

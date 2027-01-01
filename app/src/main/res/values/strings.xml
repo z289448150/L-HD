@@ -372,7 +372,6 @@
     <string name="theme_liquid_glass">液态玻璃效果</string>
     <string name="theme_liquid_glass_hint">Android 13 及以上支持液态玻璃</string>
     <string name="theme_reset">重置</string>
-    <string name="theme_nav_bar">底部导航</string>
     <string name="theme_app_controls">应用控件</string>
     <string name="theme_blur">模糊效果</string>
     <string name="theme_distortion">扭曲效果</string>
@@ -507,8 +506,17 @@
     <string name="settings_nav_animation_disable">禁用导航动画</string>
     <string name="settings_nav_live_hidden">导航栏隐藏直播</string>
     <string name="settings_nav_brands_hidden">导航栏隐藏厂牌</string>
+    <string name="settings_nav_web_hidden">导航栏隐藏网页</string>
     <string name="settings_nav_search_standalone">搜索按钮独立显示</string>
-    <string name="settings_nav_search_standalone_subtitle">开启后显示在右下角，关闭后并入导航栏</string>
+    <string name="settings_nav_search_standalone_subtitle">开启后紧跟导航栏并与其一起居中，关闭后并入导航栏</string>
+    <string name="settings_nav_minimal">极简风格导航</string>
+    <string name="settings_nav_minimal_subtitle">仅横屏生效；隐藏导航栏图标只显示文字，其余行为沿用原导航栏</string>
+    <string name="settings_nav_position">导航栏位置</string>
+    <string name="settings_nav_position_bottom">底部</string>
+    <string name="settings_nav_position_top">顶部</string>
+    <string name="settings_nav_position_start">左侧</string>
+    <string name="settings_nav_position_end">右侧</string>
+    <string name="settings_nav_position_tablet_only">仅平板模式可用</string>
     <string name="settings_auto_switch_line">自动换线</string>
     <string name="settings_m3u8_purify">M3U8 净化</string>
     <string name="settings_danmu_switch">弹幕开关</string>

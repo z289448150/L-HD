@@ -34,6 +34,7 @@ internal class WebSession(
     private val onUrlVisited: (String) -> Unit,
     private val onMainFrameError: (url: String, message: String) -> Unit,
     private val onCanGoBack: (Boolean) -> Unit,
+    private val onPageBackgroundColor: (Int?) -> Unit,
 ) {
     val webView: WebView = WebView(context)
 
@@ -49,6 +50,7 @@ internal class WebSession(
     private var defaultUa: String = ""
     private var destroyed = false
     private var clearHistoryOnPageFinished = false
+    private var pageThemeProbed = false
 
     init {
         val settings = webView.settings
@@ -87,6 +89,8 @@ internal class WebSession(
 
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 if (url.isNullOrBlank()) return
+                pageThemeProbed = false
+                onPageBackgroundColor(null)
                 onLoadingChanged(true)
                 onPageStarted(url)
             }
@@ -97,6 +101,8 @@ internal class WebSession(
                     view?.clearHistory()
                 }
                 onLoadingChanged(false)
+                pageThemeProbed = true
+                probePageThemeColor()
                 if (!url.isNullOrBlank() && url.startsWith("http")) onUrlVisited(url)
                 onCanGoBack(view?.canGoBack() == true)
             }
@@ -124,6 +130,11 @@ internal class WebSession(
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 onProgress(newProgress.coerceIn(0, 100))
+                // 首屏接近完成时提前取一次，避免长页面等 onPageFinished 太晚才同步背景色
+                if (newProgress >= 70 && !pageThemeProbed) {
+                    pageThemeProbed = true
+                    probePageThemeColor()
+                }
             }
 
             override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
@@ -150,6 +161,70 @@ internal class WebSession(
     fun loadUrl(url: String) {
         if (destroyed) return
         webView.loadUrl(url)
+    }
+
+    /** 读取网页渲染背景色（body/html/可见主元素，最后回退 meta theme-color），供宿主页面留白同步主题色。 */
+    private fun probePageThemeColor() {
+        if (destroyed) return
+        val script = """
+            (function(){
+              function parse(c){
+                if(!c) return '';
+                var s = String(c).trim();
+                var m = s.match(/^rgba?\(([^)]+)\)$/i);
+                if(m){
+                  var p = m[1].split(',').map(function(x){return parseFloat(x);});
+                  if(p.length < 3) return '';
+                  var a = p.length > 3 ? p[3] : 1;
+                  if(a <= 0.05) return '';
+                  return Math.round(p[0])+','+Math.round(p[1])+','+Math.round(p[2]);
+                }
+                if(s.charAt(0) === '#'){
+                  if(s.length === 4) s = '#'+s[1]+s[1]+s[2]+s[2]+s[3]+s[3];
+                  if(s.length >= 7){
+                    var r=parseInt(s.substr(1,2),16), g=parseInt(s.substr(3,2),16), b=parseInt(s.substr(5,2),16);
+                    if(!isNaN(r) && !isNaN(g) && !isNaN(b)) return r+','+g+','+b;
+                  }
+                }
+                return '';
+              }
+              function opaque(el){
+                if(!el) return '';
+                return parse(getComputedStyle(el).backgroundColor);
+              }
+              var res = '';
+              if(document.body) res = opaque(document.body);
+              if(!res && document.documentElement) res = opaque(document.documentElement);
+              if(!res){
+                var el = document.elementFromPoint(window.innerWidth/2, window.innerHeight/2);
+                while(el && !res){ res = opaque(el); el = el.parentElement; }
+              }
+              if(!res){
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if(meta) res = parse(meta.getAttribute('content'));
+              }
+              if(!res){
+                var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                res = dark ? '18,18,18' : '255,255,255';
+              }
+              return res;
+            })()
+        """.trimIndent()
+        webView.evaluateJavascript(script) { result ->
+            val raw = result?.trim()?.trim('"').orEmpty()
+            val parts = raw.split(',').mapNotNull { it.trim().toIntOrNull() }
+            if (parts.size == 3) {
+                onPageBackgroundColor(
+                    android.graphics.Color.rgb(
+                        parts[0].coerceIn(0, 255),
+                        parts[1].coerceIn(0, 255),
+                        parts[2].coerceIn(0, 255),
+                    )
+                )
+            } else {
+                onPageBackgroundColor(null)
+            }
+        }
     }
 
     /**

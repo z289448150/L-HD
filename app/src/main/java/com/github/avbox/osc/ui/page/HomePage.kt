@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -156,6 +157,7 @@ internal fun HomePage(
     openBrand: (String) -> Unit,
 ) {
     val navStart = contentPadding.calculateStartPadding(LocalLayoutDirection.current)
+    val navEnd = contentPadding.calculateEndPadding(LocalLayoutDirection.current)
     val navBottom = contentPadding.calculateBottomPadding()
     val screenHeightDp = LocalConfiguration.current.screenHeightDp
     val context = LocalContext.current
@@ -367,7 +369,7 @@ internal fun HomePage(
         floatingActions = {
             androidx.compose.animation.AnimatedVisibility(
                 visible = showFilter && sorts.isNotEmpty() && !hidden.value,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = navBottom + 20.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = navEnd + 20.dp, bottom = navBottom + 20.dp),
                 enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(190)),
                 exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(190)),
             ) {
@@ -377,77 +379,16 @@ internal fun HomePage(
                 )
             }
         },
-        titleContent = {
-            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier
-                        .widthIn(
-                            max = minOf(
-                                HomeSourceCapsuleMaxWidth,
-                                maxWidth - HomeTopBarControlSpacing,
-                            ),
-                        )
-                        .glassTopBarSurface(ContinuousCapsule, MaterialTheme.colorScheme.cardContainer)
-                        .heightIn(min = (40.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0)))
-                        .clickable {
-                            vm.refreshSubscribes()
-                            showSourceSheet = true
-                        }
-                        .padding(horizontal = 12.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0), vertical = 8.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0)),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val icon = currentSource?.icon.orEmpty().ifBlank { subscriptionIcon }
-                    var unavailable by remember(icon) { mutableStateOf(false) }
-                    val logoSize = 26.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0)
-                    if (icon.isNotEmpty() && !unavailable) {
-                        coil3.compose.AsyncImage(model = icon, contentDescription = null,
-                            modifier = Modifier.size(logoSize).clip(androidx.compose.foundation.shape.CircleShape),
-                            onError = { unavailable = true })
-                    } else {
-                        val capsuleLogo = remember { ContextCompat.getDrawable(context, R.drawable.cattv_logo_clear) }
-                        Box(
-                            modifier = Modifier
-                                .size(logoSize)
-                                .drawBehind {
-                                    capsuleLogo?.let { drawable ->
-                                        val w = size.width
-                                        val h = size.height
-                                        drawable.setBounds(
-                                            (w / 2 - w * CapsuleLogoZoom / 2).roundToInt(),
-                                            (h / 2 - h * CapsuleLogoZoom / 2).roundToInt(),
-                                            (w / 2 + w * CapsuleLogoZoom / 2).roundToInt(),
-                                            (h / 2 + h * CapsuleLogoZoom / 2).roundToInt(),
-                                        )
-                                        drawable.draw(drawContext.canvas.nativeCanvas)
-                                    }
-                                },
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(6.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0)))
-                    Text(
-                        text = remember(vm.siteRevision.intValue, currentSource) { currentSource?.name }?.takeIf { it.isNotEmpty() } ?: stringResource(R.string.home_subscription_source),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0)),
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    Spacer(modifier = Modifier.width(2.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0)))
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_down),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size((20.dp * com.github.avbox.osc.ui.theme.ControlSizeState.scale(0))),
-                    )
-                }
-            }
-        },
+        titleContent = {},
         actions = {
 
             HomeMoreButton(stringResource(R.string.search_settings), { showSearchSettings = true }) {
                 HomeQuickMenu(showSearchSettings, { showSearchSettings = false }, quickMenuScheme, choices, selected.value,
-                    editLayout = if (!ordinary && currentSource != null) ({ editingLayout = true }) else null) { id ->
+                    editLayout = if (!ordinary && currentSource != null) ({ editingLayout = true }) else null,
+                    onSwitchSource = {
+                        vm.refreshSubscribes()
+                        showSourceSheet = true
+                    }) { id ->
                     if (id == selection) heroRefresh++
                     else if (HomeSettings.setHeroList(sourceKey, id)) selected.value = id
                 }
@@ -468,7 +409,7 @@ internal fun HomePage(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = navStart, top = topPad, bottom = navBottom),
+                        .padding(start = navStart, end = navEnd, top = topPad, bottom = navBottom),
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -516,6 +457,7 @@ internal fun HomePage(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
+                    .padding(end = navEnd)
                     .pullToRefresh(
                         isRefreshing = false,
                         state = pullState,

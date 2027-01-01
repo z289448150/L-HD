@@ -5,12 +5,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.github.avbox.osc.util.KVKeys
 import com.github.avbox.osc.util.KV
+import com.github.avbox.osc.ui.navbar.NavPosition
 
 data class UiSettingsConfig(
     val navAnimationDisabled: Boolean,
     val navLiveHidden: Boolean,
     val navBrandsHidden: Boolean,
+    val navWebHidden: Boolean,
     val navSearchStandalone: Boolean,
+    val navMinimal: Boolean,
+    val navPosition: NavPosition,
     val defaultLoadLive: Boolean,
     val collectColumns: Int,
     val hideStatusBar: Boolean,
@@ -30,9 +34,12 @@ object UiSettingsState {
 
     private fun load(): UiSettingsConfig = UiSettingsConfig(
         navAnimationDisabled = KV.get(KVKeys.NAV_ANIMATION_DISABLED, false),
-        navLiveHidden = KV.get(KVKeys.NAV_LIVE_HIDDEN, false),
+        navLiveHidden = KV.get(KVKeys.NAV_LIVE_HIDDEN, true),
         navBrandsHidden = KV.get(KVKeys.NAV_BRANDS_HIDDEN, false),
+        navWebHidden = KV.get(KVKeys.NAV_WEB_HIDDEN, true),
         navSearchStandalone = KV.get(KVKeys.NAV_SEARCH_STANDALONE, false),
+        navMinimal = KV.get(KVKeys.NAV_MINIMAL, false),
+        navPosition = NavPosition.fromKey(KV.get(KVKeys.NAV_POSITION, NavPosition.BOTTOM.key)),
         defaultLoadLive = KV.get(KVKeys.DEFAULT_LOAD_LIVE, false),
         collectColumns = KV.get(KVKeys.COLLECT_COLUMNS, 3),
         hideStatusBar = KV.get(KVKeys.HIDE_STATUS_BAR, false),
@@ -69,11 +76,32 @@ object UiSettingsState {
             current = current.copy(navBrandsHidden = value)
         }
 
+    var navWebHidden: Boolean
+        get() = current.navWebHidden
+        set(value) {
+            KV.put(KVKeys.NAV_WEB_HIDDEN, value)
+            current = current.copy(navWebHidden = value)
+        }
+
     var navSearchStandalone: Boolean
         get() = current.navSearchStandalone
         set(value) {
             KV.put(KVKeys.NAV_SEARCH_STANDALONE, value)
             current = current.copy(navSearchStandalone = value)
+        }
+
+    var navMinimal: Boolean
+        get() = current.navMinimal
+        set(value) {
+            KV.put(KVKeys.NAV_MINIMAL, value)
+            current = current.copy(navMinimal = value)
+        }
+
+    var navPosition: NavPosition
+        get() = current.navPosition
+        set(value) {
+            KV.put(KVKeys.NAV_POSITION, value.key)
+            current = current.copy(navPosition = value)
         }
 
     var defaultLoadLive: Boolean

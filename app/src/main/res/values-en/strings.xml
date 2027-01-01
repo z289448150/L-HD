@@ -362,7 +362,6 @@
     <string name="theme_liquid_glass">Liquid Glass</string>
     <string name="theme_liquid_glass_hint">Liquid Glass requires Android 13 or later</string>
     <string name="theme_reset">Reset</string>
-    <string name="theme_nav_bar">Bottom Navigation</string>
     <string name="theme_app_controls">App Controls</string>
     <string name="theme_blur">Blur</string>
     <string name="theme_distortion">Distortion</string>
@@ -496,8 +495,17 @@
     <string name="settings_nav_animation_disable">Disable Navigation Animation</string>
     <string name="settings_nav_live_hidden">Hide Live in Navigation Bar</string>
     <string name="settings_nav_brands_hidden">Hide Brands in Navigation Bar</string>
+    <string name="settings_nav_web_hidden">Hide Web in Navigation Bar</string>
     <string name="settings_nav_search_standalone">Show Search Button Separately</string>
-    <string name="settings_nav_search_standalone_subtitle">Display at the bottom-right when on; placed in the navigation bar when off</string>
+    <string name="settings_nav_search_standalone_subtitle">Shown right after the navigation bar as a centered group when on; placed inside the navigation bar when off</string>
+    <string name="settings_nav_minimal">Minimal Navigation</string>
+    <string name="settings_nav_minimal_subtitle">Landscape only; hides nav icons and shows labels only, all other behavior stays the same</string>
+    <string name="settings_nav_position">Navigation Bar Position</string>
+    <string name="settings_nav_position_bottom">Bottom</string>
+    <string name="settings_nav_position_top">Top</string>
+    <string name="settings_nav_position_start">Left</string>
+    <string name="settings_nav_position_end">Right</string>
+    <string name="settings_nav_position_tablet_only">Tablet mode only</string>
     <string name="settings_auto_switch_line">Auto Switch Line</string>
     <string name="settings_m3u8_purify">M3U8 Purify</string>
     <string name="settings_danmu_switch">Danmaku Switch</string>

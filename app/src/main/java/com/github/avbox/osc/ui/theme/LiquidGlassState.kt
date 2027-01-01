@@ -21,20 +21,12 @@ object LiquidGlassState {
     val config: LiquidGlassConfig get() = current
 
     private fun load(): LiquidGlassConfig = LiquidGlassConfig(
-        navbarEnabled = KV.get(KVKeys.LIQUID_GLASS_NAVBAR, true),
         controlsEnabled = KV.get(KVKeys.LIQUID_GLASS_CONTROLS, true),
         blurDp = KV.get(KVKeys.LIQUID_GLASS_BLUR, DEFAULT_BLUR_DP),
         distortionDp = KV.get(KVKeys.LIQUID_GLASS_DISTORTION, DEFAULT_DISTORTION_DP),
         translucency = KV.get(KVKeys.LIQUID_GLASS_TRANSLUCENCY, DEFAULT_TRANSLUCENCY),
         dispersion = KV.get(KVKeys.LIQUID_GLASS_DISPERSION, DEFAULT_DISPERSION),
     )
-
-    var navbarEnabled: Boolean
-        get() = current.navbarEnabled
-        set(value) {
-            KV.put(KVKeys.LIQUID_GLASS_NAVBAR, value)
-            current = current.copy(navbarEnabled = value)
-        }
 
     var controlsEnabled: Boolean
         get() = current.controlsEnabled

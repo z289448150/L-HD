@@ -216,13 +216,6 @@ fun ThemeSettingsScreen(onNavigateBack: () -> Unit) {
                 }
                 SettingsCard(SettingsCardPosition.MIDDLE) {
                     SettingsSwitchRow(
-                        title = stringResource(R.string.theme_nav_bar),
-                        checked = glassConfig.navbarEnabled,
-                        onCheckedChange = { LiquidGlassState.navbarEnabled = it },
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsSwitchRow(
                         title = stringResource(R.string.theme_app_controls),
                         checked = glassConfig.controlsEnabled,
                         onCheckedChange = { LiquidGlassState.controlsEnabled = it },
